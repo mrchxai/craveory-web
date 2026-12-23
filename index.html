@@ -363,26 +363,26 @@
      }
    }
 
-   async function pushCloudState() {
-     localStorage.setItem(STORE_KEY, JSON.stringify(state));
-     if (!isCloudEnabled()) return;
-     const res = await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main`, {
-       method: 'PATCH',
-       headers: {
-         apikey: SUPABASE_ANON_KEY,
-         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-         'Content-Type': 'application/json',
-          Prefer: 'return=representation',
-        },
-        body: JSON.stringify({ data: state, updated_at: new Date().toISOString() }),
-      });
-      const updated = await res.json();
-      if (!res.ok || !Array.isArray(updated) || updated.length === 0) {
-        alert('Gagal simpan ke Supabase (cek RLS / baris id=main).');
-        document.getElementById('sync-status').textContent = '• Offline';
-        return;
-      }
-      document.getElementById('sync-status').textContent = '• Live';
+    async function pushCloudState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      if (!isCloudEnabled()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main`, {
+        method: 'PATCH',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+           Prefer: 'return=representation',
+         },
+         body: JSON.stringify({ data: state, updated_at: new Date().toISOString() }),
+       });
+       const updated = await res.json();
+       if (!res.ok || !Array.isArray(updated) || updated.length === 0) {
+         alert('Gagal simpan ke Supabase (cek RLS / baris id=main).');
+         document.getElementById('sync-status').textContent = '• Offline';
+         return;
+       }
+       document.getElementById('sync-status').textContent = '• Live';
     }
 
     async function uploadProductPhoto(e) {
