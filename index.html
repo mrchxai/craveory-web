@@ -17,12 +17,8 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF6F0',
-            sand: '#EFE6DA',
-            espresso: '#4A2C2A',
-            cocoa: '#38201E',
-            terracotta: '#C27D56',
-            sage: '#6E7F6B',
+            cream: '#FAF6F0', sand: '#EFE6DA', espresso: '#4A2C2A',
+            cocoa: '#38201E', terracotta: '#C27D56', sage: '#6E7F6B',
           },
           fontFamily: {
             serif: ['Playfair Display', 'Georgia', 'serif'],
@@ -50,31 +46,23 @@
           <div class="w-9 h-9 rounded-full bg-espresso text-cream flex items-center justify-center font-serif-title font-bold text-lg shrink-0">C</div>
           <div class="min-w-0">
             <h1 id="store-name-header" class="font-serif-title font-bold text-lg leading-tight text-espresso truncate">CRAVEORY</h1>
-            <p class="text-[11px] text-espresso/70 truncate">craveory.id • Depok</p>
+            <p class="text-[11px] text-espresso/70 truncate">craveory.id • Depok <span id="sync-status" class="ml-1 text-sage font-semibold">• Lokal</span></p>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="openCartModal()" class="relative bg-espresso text-cream px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-            <span class="pointer-events-none">Keranjang</span>
-            <span id="cart-badge" class="bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">0</span>
-          </button>
-        </div>
+        <button onclick="openCartModal()" class="relative bg-espresso text-cream px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+          <span>Keranjang</span>
+          <span id="cart-badge" class="bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">0</span>
+        </button>
       </div>
     </header>
 
     <section class="max-w-5xl mx-auto px-4 pt-5 pb-4 w-full">
-      <div class="bg-espresso text-cream rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+      <div class="bg-espresso text-cream rounded-3xl p-6 sm:p-8 shadow-md">
         <div class="inline-block bg-terracotta/90 text-white text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-full mb-3">Freshly Baked &amp; Crafted Daily</div>
         <h2 class="font-serif-title text-2xl sm:text-4xl font-bold leading-snug mb-2">Manisnya Brownies, Lembutnya Mochi &amp; Camilan Favorit.</h2>
-        <p class="text-xs sm:text-sm text-cream/80 max-w-xl leading-relaxed">
-          Pesan langsung dari dapur CRAVEORY. Tersedia <strong>COD (<span id="hero-cod-km">0–7</span> km)</strong> dengan DP ringan, atau pengiriman instan via <strong>Shopee / Grab / Gojek</strong> untuk jarak lebih jauh.
+        <p class="text-xs sm:text-sm text-cream/80 max-w-xl">
+          COD maks <strong><span id="hero-cod-km">7</span> km</strong> (DP ringan) atau kurir instan <strong>GoSend / Grab / ShopeeFood</strong>.
         </p>
-        <div class="flex flex-wrap gap-2 mt-4 text-[11px] font-medium">
-          <span class="bg-white/10 px-3 py-1 rounded-full">📍 COD Maks <span id="hero-cod-km2">7</span> km</span>
-          <span class="bg-white/10 px-3 py-1 rounded-full">🛵 GoSend / Grab / Shopee</span>
-          <span class="bg-white/10 px-3 py-1 rounded-full">💬 Konfirmasi Cepat WA</span>
-        </div>
       </div>
     </section>
 
@@ -86,19 +74,18 @@
       <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5"></div>
     </main>
 
-    <!-- Footer tanpa tombol akses admin -->
     <footer class="border-t border-espresso/10 bg-sand/60 py-5 px-4 text-center text-xs text-espresso/60">
       <p>&copy; 2026 <span class="font-semibold text-espresso">CRAVEORY</span> (craveory.id) — Homemade Food &amp; Beverage.</p>
     </footer>
   </div>
 
-  <!-- ==================== PRODUCT OPTION MODAL ==================== -->
+  <!-- ==================== PRODUCT MODAL ==================== -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-cream w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="relative aspect-[16/10] bg-sand shrink-0">
         <img id="pm-img" src="" alt="" class="w-full h-full object-cover hidden" />
-        <div id="pm-img-placeholder" class="w-full h-full flex items-center justify-center text-espresso/40 text-sm font-medium">Foto Belum Diunggah</div>
-        <button onclick="closeProductModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow font-bold">✕</button>
+        <div id="pm-img-placeholder" class="w-full h-full flex items-center justify-center text-espresso/40 text-sm">Foto Belum Diunggah</div>
+        <button onclick="closeProductModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cream/90 text-espresso font-bold">✕</button>
       </div>
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
         <div>
@@ -109,972 +96,422 @@
           </div>
           <p id="pm-desc" class="text-xs text-espresso/70 mt-1"></p>
         </div>
-
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-2">1. Pilih Ukuran / Paket *</label>
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-2">1. Pilih Ukuran / Paket *</label>
           <div id="pm-sizes" class="grid grid-cols-2 gap-2"></div>
         </div>
-
         <div id="pm-flavor-section">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80">2. Pilih Rasa / Varian</label>
+            <label class="block text-xs font-bold uppercase text-espresso/80">2. Pilih Rasa / Varian</label>
             <span id="pm-flavor-limit-label" class="text-[10px] font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full"></span>
           </div>
           <div id="pm-flavors" class="flex flex-wrap gap-2"></div>
         </div>
-
         <div id="pm-filling-section" class="hidden bg-sand/70 p-3 rounded-2xl border border-espresso/10">
-          <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-2">3. Pilih Filling / Topping Dalam</label>
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-2">3. Pilih Filling / Topping Dalam</label>
           <div id="pm-fillings" class="flex flex-wrap gap-2"></div>
         </div>
-
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-1">Catatan (Opsional)</label>
-          <input id="pm-note" type="text" placeholder="Contoh: Kurang manis, tanpa topping..." class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2 text-xs focus:outline-none focus:border-terracotta" />
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Catatan (Opsional)</label>
+          <input id="pm-note" type="text" placeholder="Contoh: Kurang manis..." class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2 text-xs" />
         </div>
       </div>
       <div class="p-4 border-t border-espresso/10 bg-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 bg-sand rounded-full px-2 py-1">
-          <button onclick="changePmQty(-1)" class="w-7 h-7 rounded-full bg-white text-espresso font-bold text-sm shadow-sm">-</button>
+          <button onclick="changePmQty(-1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm">-</button>
           <span id="pm-qty" class="w-6 text-center text-sm font-bold">1</span>
-          <button onclick="changePmQty(1)" class="w-7 h-7 rounded-full bg-white text-espresso font-bold text-sm shadow-sm">+</button>
+          <button onclick="changePmQty(1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm">+</button>
         </div>
-        <button id="pm-add-btn" onclick="confirmAddToCart()" class="flex-1 bg-espresso text-cream py-2.5 px-4 rounded-full text-xs font-bold shadow active:scale-95 transition">
+        <button id="pm-add-btn" onclick="confirmAddToCart()" class="flex-1 bg-espresso text-cream py-2.5 px-4 rounded-full text-xs font-bold shadow">
           Tambah • <span id="pm-total">Rp0</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== CART & CHECKOUT MODAL ==================== -->
+  <!-- ==================== CART MODAL ==================== -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-cream w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-espresso/10 flex items-center justify-between bg-white">
         <h3 class="font-serif-title text-lg font-bold text-espresso">Keranjang &amp; Checkout</h3>
         <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-sand text-espresso font-bold">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1 space-y-5 text-xs">
-        <div id="cart-items-list" class="space-y-3"></div>
-        <div id="checkout-form" class="space-y-4 hidden">
+      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div id="cart-items-list" class="space-y-2.5"></div>
+        <div id="checkout-form" class="space-y-3 hidden">
           <hr class="border-espresso/10" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="font-semibold block mb-1">Nama Lengkap *</label>
-              <input id="co-name" type="text" placeholder="Nama kamu" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2" />
-            </div>
-            <div>
-              <label class="font-semibold block mb-1">No. WhatsApp *</label>
-              <input id="co-phone" type="tel" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2" />
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="co-name" type="text" placeholder="Nama Lengkap *" class="rounded-xl border border-espresso/20 bg-white px-3 py-2" />
+            <input id="co-phone" type="tel" placeholder="No. WhatsApp *" class="rounded-xl border border-espresso/20 bg-white px-3 py-2" />
           </div>
-          <div>
-            <label class="font-semibold block mb-1">Alamat Lengkap *</label>
-            <textarea id="co-address" rows="2" placeholder="Nama jalan, nomor rumah, patokan..." class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2"></textarea>
-          </div>
+          <textarea id="co-address" rows="2" placeholder="Alamat Lengkap *" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2"></textarea>
           <div class="bg-white p-3 rounded-2xl border border-espresso/15 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label class="font-bold text-espresso">📍 Titik Lokasi Pengiriman (Wajib) *</label>
-              <button type="button" onclick="useMyLocation()" class="bg-terracotta text-white px-2.5 py-1 rounded-full text-[10px] font-semibold">Gunakan Lokasiku</button>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-espresso">📍 Lokasi Pengiriman *</span>
+              <button type="button" onclick="useMyLocation()" class="bg-terracotta text-white px-2.5 py-1 rounded-full text-[10px] font-semibold">GPS</button>
             </div>
-            <p class="text-[11px] text-espresso/60">Ketuk peta atau geser pin ke lokasi kamu untuk hitung jarak otomatis.</p>
             <div id="map"></div>
             <div class="flex items-center justify-between bg-sand/70 px-3 py-2 rounded-xl">
-              <span>Jarak dari toko: <strong id="co-distance-label">Belum dipilih</strong></span>
-              <input id="co-distance-manual" type="number" step="0.1" min="0" placeholder="Atau ketik km" onchange="setManualDistance(this.value)" class="w-24 text-right rounded-lg border border-espresso/20 bg-white px-2 py-1 text-[11px]" />
+              <span>Jarak: <strong id="co-distance-label">Belum dipilih</strong></span>
+              <input id="co-distance-manual" type="number" step="0.1" min="0" placeholder="km" onchange="setManualDistance(this.value)" class="w-20 text-right rounded-lg border border-espresso/20 bg-white px-2 py-1 text-[11px]" />
             </div>
           </div>
-          <div>
-            <label class="font-semibold block mb-1.5">Metode Pengiriman *</label>
-            <select id="co-courier" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
-              <option value="COD">COD / Kurir Toko (Khusus 0–7 km)</option>
-              <option value="GoSend">GoSend / Gojek (Ongkir ditanggung pembeli)</option>
-              <option value="GrabExpress">GrabExpress (Ongkir ditanggung pembeli)</option>
-              <option value="ShopeeFood">ShopeeFood / Instan (Ongkir ditanggung pembeli)</option>
-            </select>
-            <p id="co-distance-warning" class="text-[11px] text-red-700 font-medium mt-1 hidden"></p>
-          </div>
-          <div>
-            <label class="font-semibold block mb-1.5">Metode Pembayaran *</label>
-            <select id="co-payment" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
-              <option value="QRIS_DYNAMIC">QRIS Dinamis (Nominal Otomatis)</option>
-              <option value="COD_DP">COD (Wajib DP QRIS/Transfer, sisa bayar cash)</option>
-            </select>
-          </div>
-
-          <div class="bg-sand/80 p-3.5 rounded-2xl space-y-3 border border-espresso/10">
+          <select id="co-courier" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
+            <option value="COD">COD / Kurir Toko (0–7 km)</option>
+            <option value="GoSend">GoSend / Gojek</option>
+            <option value="GrabExpress">GrabExpress</option>
+            <option value="ShopeeFood">ShopeeFood / Instan</option>
+          </select>
+          <p id="co-distance-warning" class="text-[11px] text-red-700 font-medium hidden"></p>
+          <select id="co-payment" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
+            <option value="QRIS_DYNAMIC">QRIS Dinamis (Nominal Otomatis)</option>
+            <option value="COD_DP">COD (DP QRIS, sisa cash)</option>
+          </select>
+          <div class="bg-sand/80 p-3 rounded-2xl space-y-2 border border-espresso/10">
             <div class="flex justify-between font-bold text-sm">
-              <span id="co-pay-label">Wajib Bayar Sekarang:</span>
+              <span id="co-pay-label">Wajib Bayar:</span>
               <span id="co-pay-now" class="text-terracotta">Rp0</span>
             </div>
-
-            <!-- QRIS Dinamis -->
-            <div id="qris-dynamic-box" class="bg-white p-3 rounded-2xl border border-espresso/15 text-center space-y-1.5">
-              <p class="text-[11px] font-bold text-espresso">Scan QRIS Dinamis (Nominal Otomatis)</p>
+            <div id="qris-dynamic-box" class="bg-white p-3 rounded-2xl border border-espresso/15 text-center space-y-1">
               <div id="qris-canvas" class="flex justify-center"></div>
               <p id="qris-amount-label" class="text-xs font-bold text-terracotta"></p>
-              <p class="text-[10px] text-espresso/60">NMID: ID1026672341306 • Setelah bayar, upload bukti &amp; kirim ke WA untuk ACC manual.</p>
+              <p class="text-[10px] text-espresso/60">Upload bukti &amp; kirim ke WA untuk ACC manual.</p>
             </div>
-
-            <div class="pt-1">
-              <label class="block font-semibold mb-1">Upload Bukti Pembayaran / DP *</label>
-              <input id="co-proof-input" type="file" accept="image/*" onchange="handleProofUpload(event)" class="w-full text-[11px] bg-white rounded-xl p-1.5 border border-espresso/20" />
-              <img id="co-proof-preview" src="" alt="" class="mt-2 max-h-36 rounded-xl hidden border border-espresso/10" />
-            </div>
+            <input id="co-proof-input" type="file" accept="image/*" onchange="handleProofUpload(event)" class="w-full text-[11px] bg-white rounded-xl p-1.5 border border-espresso/20" />
+            <img id="co-proof-preview" src="" alt="" class="max-h-32 rounded-xl hidden" />
           </div>
-
-          <div class="bg-white p-3.5 rounded-2xl border border-espresso/10 space-y-1.5">
-            <div class="flex justify-between"><span>Subtotal Produk</span><span id="co-subtotal" class="font-semibold">Rp0</span></div>
-            <div class="flex justify-between"><span>Estimasi Ongkir Toko</span><span id="co-ongkir" class="font-semibold">Rp0</span></div>
-            <div class="flex justify-between text-sm font-bold border-t border-espresso/10 pt-2"><span>Total Pesanan</span><span id="co-grand-total">Rp0</span></div>
+          <div class="bg-white p-3 rounded-2xl border border-espresso/10 space-y-1">
+            <div class="flex justify-between"><span>Subtotal</span><span id="co-subtotal">Rp0</span></div>
+            <div class="flex justify-between"><span>Ongkir Toko</span><span id="co-ongkir">Rp0</span></div>
+            <div class="flex justify-between font-bold text-sm border-t pt-1"><span>Total</span><span id="co-grand-total">Rp0</span></div>
           </div>
         </div>
       </div>
       <div class="p-4 border-t border-espresso/10 bg-white">
-        <button id="co-submit-btn" onclick="submitOrder()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold shadow active:scale-95 transition hidden">
-          Saya Sudah Bayar • Kirim ke WhatsApp
-        </button>
+        <button id="co-submit-btn" onclick="submitOrder()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold hidden">Kirim Pesanan ke WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== ADMIN LOGIN VIEW ==================== -->
+  <!-- ==================== ADMIN LOGIN & DASHBOARD ==================== -->
   <div id="admin-login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-sand/50">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-espresso/10 text-center space-y-4">
-      <div class="w-12 h-12 rounded-full bg-espresso text-cream mx-auto flex items-center justify-center font-serif-title font-bold text-2xl">C</div>
-      <div>
-        <h2 class="font-serif-title text-xl font-bold text-espresso">Admin CRAVEORY</h2>
-        <p class="text-xs text-espresso/60 mt-1">Masukkan PIN untuk membuka dashboard</p>
-      </div>
-      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="PIN (Default: 1234)" class="w-full text-center tracking-widest rounded-xl border border-espresso/20 px-4 py-3 text-sm focus:outline-none focus:border-terracotta" />
-      <button onclick="loginAdmin()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold shadow">Masuk Dashboard</button>
-      <p><a href="#" class="text-xs underline text-espresso/60">← Kembali ke Halaman Pelanggan</a></p>
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl space-y-4 text-center">
+      <h2 class="font-serif-title text-xl font-bold text-espresso">Admin CRAVEORY</h2>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="PIN (Default: 1234)" class="w-full text-center rounded-xl border border-espresso/20 px-4 py-3 text-sm" />
+      <button onclick="loginAdmin()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold">Masuk Dashboard</button>
     </div>
   </div>
 
-  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
   <div id="admin-view" class="hidden min-h-screen flex flex-col bg-[#F5F1EB]">
     <header class="bg-espresso text-cream sticky top-0 z-40 shadow">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div>
-          <h1 class="font-serif-title font-bold text-lg">Dashboard Admin CRAVEORY</h1>
-          <p class="text-[11px] text-cream/70">Kelola Pesanan, Produk, Sold Out &amp; Keuangan</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <a href="#" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-xs font-medium">Lihat Toko</a>
+        <h1 class="font-serif-title font-bold text-lg">Dashboard Admin CRAVEORY</h1>
+        <div class="flex gap-2">
+          <a href="#" class="bg-white/10 px-3 py-1.5 rounded-full text-xs">Lihat Toko</a>
           <button onclick="logoutAdmin()" class="bg-terracotta px-3 py-1.5 rounded-full text-xs font-semibold">Keluar</button>
         </div>
       </div>
-      <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto hide-scrollbar text-xs font-semibold">
-        <button onclick="switchAdminTab('analytics')" id="tab-btn-analytics" class="admin-tab-btn px-4 py-2.5 border-b-2 border-terracotta text-white whitespace-nowrap">📊 Laporan &amp; Grafik</button>
-        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70 whitespace-nowrap">📦 Pesanan</button>
-        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70 whitespace-nowrap">🍰 Produk &amp; Sold Out</button>
-        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70 whitespace-nowrap">⚙️ Pengaturan</button>
+      <nav class="max-w-6xl mx-auto px-4 flex gap-1 text-xs font-semibold">
+        <button onclick="switchAdminTab('analytics')" id="tab-btn-analytics" class="admin-tab-btn px-4 py-2.5 border-b-2 border-terracotta text-white">📊 Laporan</button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">📦 Pesanan</button>
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">🍰 Produk &amp; Sold Out</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">⚙️ Pengaturan</button>
       </nav>
     </header>
-
     <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
-      <section id="tab-analytics" class="admin-tab space-y-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10"><p class="text-[11px] text-espresso/60 font-medium">Total Omzet (ACC)</p><p id="stat-omzet" class="text-lg sm:text-xl font-bold text-espresso mt-1">Rp0</p></div>
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10"><p class="text-[11px] text-espresso/60 font-medium">Cash / COD</p><p id="stat-cash" class="text-lg sm:text-xl font-bold text-sage mt-1">Rp0</p></div>
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10"><p class="text-[11px] text-espresso/60 font-medium">QRIS / DP</p><p id="stat-transfer" class="text-lg sm:text-xl font-bold text-terracotta mt-1">Rp0</p></div>
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10"><p class="text-[11px] text-espresso/60 font-medium">Laba Bersih</p><p id="stat-profit" class="text-lg sm:text-xl font-bold text-espresso mt-1">Rp0</p></div>
+      <section id="tab-analytics" class="admin-tab space-y-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Omzet (ACC)</p><p id="stat-omzet" class="text-lg font-bold mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Cash/COD</p><p id="stat-cash" class="text-lg font-bold text-sage mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">QRIS/DP</p><p id="stat-transfer" class="text-lg font-bold text-terracotta mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Laba Bersih</p><p id="stat-profit" class="text-lg font-bold mt-1">Rp0</p></div>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10 lg:col-span-2"><h3 class="font-bold text-sm text-espresso mb-3">Grafik Menu Best Seller</h3><canvas id="chart-bestseller" height="140"></canvas></div>
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10"><h3 class="font-bold text-sm text-espresso mb-3">Perbandingan Pembayaran</h3><canvas id="chart-payment" height="180"></canvas></div>
-        </div>
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-espresso/10 space-y-3">
-          <p class="text-[11px] text-espresso/60">Total Ongkir: <strong id="stat-ongkir">Rp0</strong> • Pengeluaran Manual: <strong id="stat-expense">Rp0</strong></p>
-          <div class="flex flex-wrap gap-2">
-            <input id="exp-title" type="text" placeholder="Keterangan pengeluaran" class="flex-1 min-w-[160px] rounded-xl border border-espresso/20 px-3 py-2 text-xs" />
-            <input id="exp-amount" type="number" placeholder="Nominal Rp" class="w-32 rounded-xl border border-espresso/20 px-3 py-2 text-xs" />
-            <button onclick="addExpense()" class="bg-espresso text-cream px-4 py-2 rounded-xl text-xs font-bold">+ Catat</button>
-          </div>
-          <div id="expense-list" class="divide-y divide-espresso/10 text-xs"></div>
-        </div>
+        <div class="bg-white p-4 rounded-2xl"><canvas id="chart-bestseller" height="120"></canvas></div>
       </section>
-
-      <section id="tab-orders" class="admin-tab hidden space-y-4">
-        <div class="flex items-center justify-between"><h3 class="font-bold text-base text-espresso">Daftar Pesanan Masuk</h3><span id="orders-count" class="text-xs bg-white px-3 py-1 rounded-full border border-espresso/10">0 pesanan</span></div>
-        <div id="admin-orders-list" class="space-y-3"></div>
-      </section>
-
+      <section id="tab-orders" class="admin-tab hidden space-y-3"><div id="admin-orders-list" class="space-y-3"></div></section>
       <section id="tab-products" class="admin-tab hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><h3 class="font-bold text-base text-espresso">Kelola Menu, Sold Out, Ukuran &amp; Filling</h3><p id="storage-usage" class="text-[11px] text-espresso/60">Memori: -</p></div>
-          <button onclick="openProductEditor()" class="bg-espresso text-cream px-4 py-2 rounded-full text-xs font-bold shadow">+ Tambah Produk</button>
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-base">Kelola Produk (Real-Time)</h3>
+          <button onclick="openProductEditor()" class="bg-espresso text-cream px-4 py-2 rounded-full text-xs font-bold">+ Tambah Produk</button>
         </div>
         <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
-
       <section id="tab-settings" class="admin-tab hidden">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-espresso/10 max-w-2xl space-y-4 text-xs">
-          <h3 class="font-bold text-base text-espresso">Pengaturan Toko &amp; QRIS</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="font-semibold block mb-1">Nama Toko</label><input id="set-name" type="text" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">No. WhatsApp Admin (628xxx)</label><input id="set-wa" type="text" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">Latitude Toko</label><input id="set-lat" type="number" step="0.000001" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">Longitude Toko</label><input id="set-lng" type="number" step="0.000001" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">Maks Jarak COD (km)</label><input id="set-max-cod" type="number" step="0.5" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">Ongkir COD per km (Rp)</label><input id="set-ongkir-km" type="number" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">Minimal DP COD (%)</label><input id="set-dp-pct" type="number" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-            <div><label class="font-semibold block mb-1">PIN Admin Baru</label><input id="set-pin" type="text" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
+        <div class="bg-white p-5 rounded-2xl max-w-2xl space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-semibold block mb-1">Nama Toko</label><input id="set-name" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">WA Admin (628...)</label><input id="set-wa" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">Maks COD (km)</label><input id="set-max-cod" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">Ongkir/km</label><input id="set-ongkir-km" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">DP (%)</label><input id="set-dp-pct" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">PIN Admin</label><input id="set-pin" class="w-full rounded-xl border px-3 py-2" /></div>
           </div>
-          <div><label class="font-semibold block mb-1">Payload QRIS Statis (DANA)</label><textarea id="set-qris" rows="2" class="w-full rounded-xl border border-espresso/20 px-3 py-2 font-mono text-[10px]"></textarea></div>
-          <button onclick="saveSettings()" class="bg-espresso text-cream px-5 py-2.5 rounded-full font-bold shadow">Simpan Pengaturan</button>
+          <div><label class="font-semibold block mb-1">Payload QRIS Statis</label><textarea id="set-qris" rows="2" class="w-full rounded-xl border px-3 py-2 font-mono text-[10px]"></textarea></div>
+          <button onclick="saveSettings()" class="bg-espresso text-cream px-5 py-2.5 rounded-full font-bold">Simpan &amp; Sinkron Real-Time</button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== ADMIN PRODUCT EDITOR MODAL ==================== -->
-  <div id="product-editor-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-espresso/10 flex items-center justify-between">
-        <h3 id="pe-heading" class="font-serif-title font-bold text-lg text-espresso">Tambah Produk</h3>
-        <button onclick="closeProductEditor()" class="w-8 h-8 rounded-full bg-sand text-espresso font-bold">✕</button>
+  <!-- ==================== PRODUCT EDITOR MODAL ==================== -->
+  <div id="product-editor-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b flex justify-between items-center">
+        <h3 id="pe-heading" class="font-serif-title font-bold text-lg">Edit Produk</h3>
+        <button onclick="closeProductEditor()" class="w-8 h-8 rounded-full bg-sand font-bold">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+      <div class="p-5 overflow-y-auto flex-1 space-y-3 text-xs">
         <input id="pe-id" type="hidden" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="font-semibold block mb-1">Nama Produk *</label><input id="pe-name" type="text" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
-          <div><label class="font-semibold block mb-1">Kategori</label><input id="pe-category" type="text" placeholder="Dessert, Savory, Drink" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="pe-name" placeholder="Nama Produk *" class="rounded-xl border px-3 py-2" />
+          <input id="pe-category" placeholder="Kategori" class="rounded-xl border px-3 py-2" />
         </div>
-        <div><label class="font-semibold block mb-1">Deskripsi</label><textarea id="pe-desc" rows="2" class="w-full rounded-xl border border-espresso/20 px-3 py-2"></textarea></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer">
-            <input id="pe-bestseller" type="checkbox" class="w-4 h-4 accent-amber-500" />
-            <span class="font-bold text-espresso">⭐ Pin Best Seller</span>
-          </label>
-          <label class="flex items-center gap-2 bg-stone-100 border border-stone-300 px-3 py-2 rounded-xl cursor-pointer">
-            <input id="pe-soldout" type="checkbox" class="w-4 h-4 accent-stone-700" />
-            <span class="font-bold text-stone-800">🚫 Tandai Sold Out</span>
-          </label>
+        <textarea id="pe-desc" rows="2" placeholder="Deskripsi" class="w-full rounded-xl border px-3 py-2"></textarea>
+        <div class="flex gap-3">
+          <label class="flex items-center gap-2"><input id="pe-bestseller" type="checkbox" /> ⭐ Best Seller</label>
+          <label class="flex items-center gap-2"><input id="pe-soldout" type="checkbox" /> 🚫 Sold Out</label>
+          <label class="flex items-center gap-2"><input id="pe-flavor-required" type="checkbox" /> Wajib Varian</label>
         </div>
-
-        <div class="bg-sand/60 p-3 rounded-2xl space-y-2">
-          <label class="font-bold text-espresso block">Foto Produk (Otomatis Kompres)</label>
-          <input id="pe-photo-file" type="file" accept="image/*" onchange="handleProductPhotoUpload(event)" class="w-full text-[11px]" />
-          <input id="pe-photo-url" type="text" placeholder="Atau tempel URL gambar..." oninput="previewPhotoUrl(this.value)" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-1.5 text-[11px]" />
-          <div class="flex items-center gap-3">
-            <img id="pe-photo-preview" src="" alt="" class="w-24 h-18 object-cover rounded-xl hidden border border-espresso/15" />
-            <button type="button" id="pe-photo-remove" onclick="removeProductPhoto()" class="hidden text-red-700 font-semibold underline">Hapus Foto</button>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="font-bold text-espresso">1. Ukuran / Paket, Harga &amp; Maks Rasa *</label>
-            <button type="button" onclick="addPeSizeRow()" class="text-terracotta font-bold">+ Tambah Ukuran</button>
-          </div>
-          <p class="text-[10px] text-espresso/60">Kolom <strong>Maks</strong>: isi 1, 4, 0 (bebas), atau kosongkan untuk ikut default produk.</p>
-          <div id="pe-sizes-list" class="space-y-2"></div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="font-bold text-espresso">2. Pilihan Rasa / Varian &amp; Filling</label>
-            <button type="button" onclick="addPeFlavorRow()" class="text-terracotta font-bold">+ Tambah Rasa</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-sand/60 p-2.5 rounded-xl">
-            <label class="flex items-center gap-2 cursor-pointer font-semibold">
-              <input id="pe-flavor-required" type="checkbox" class="w-4 h-4 accent-espresso" />
-              <span>Wajib pilih rasa/varian (uncheck = opsional)</span>
-            </label>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-semibold">Default maks:</span>
-              <input id="pe-max-flavors" type="number" min="0" value="1" class="w-14 text-center rounded-lg border border-espresso/20 bg-white px-1.5 py-1 font-bold" />
-            </div>
-          </div>
-          <div id="pe-flavors-list" class="space-y-2.5"></div>
-        </div>
+        <input id="pe-photo-url" placeholder="URL foto (https://...)" class="w-full rounded-xl border px-3 py-2" />
+        <div class="flex justify-between items-center"><span class="font-bold">Ukuran (Label, Harga, Maks Rasa)</span><button type="button" onclick="addPeSizeRow()" class="text-terracotta font-bold">+ Ukuran</button></div>
+        <div id="pe-sizes-list" class="space-y-2"></div>
+        <div class="flex justify-between items-center"><span class="font-bold">Varian &amp; Filling</span><button type="button" onclick="addPeFlavorRow()" class="text-terracotta font-bold">+ Varian</button></div>
+        <div id="pe-flavors-list" class="space-y-2"></div>
       </div>
-      <div class="p-4 border-t border-espresso/10 flex justify-end gap-2">
-        <button onclick="closeProductEditor()" class="px-4 py-2 rounded-full bg-sand text-xs font-semibold">Batal</button>
-        <button onclick="saveProductFromEditor()" class="px-5 py-2 rounded-full bg-espresso text-cream text-xs font-bold">Simpan Produk</button>
+      <div class="p-4 border-t flex justify-end gap-2">
+        <button onclick="closeProductEditor()" class="px-4 py-2 rounded-full bg-sand">Batal</button>
+        <button onclick="saveProductFromEditor()" class="px-5 py-2 rounded-full bg-espresso text-cream font-bold">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORE_KEY = 'craveory_data_v3';
-    const DEFAULT_STATIC_QRIS = '00020101021126570011ID.DANA.WWW011893600915303829969702090382996970303UMI51440014ID.CO.QRIS.WWW0215ID10266723413060303UMI5204581253033605802ID5920Craveory.id, Makanan6005Depok6105164576304360E';
+    // ISI KREDENSIAL SUPABASE DI SINI UNTUK REAL-TIME LINTAS DEVICE
+    const SUPABASE_URL = 'https://qcuqbdejpqmvgshupoos.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_vR63iFLLaW7JREaBqqLy2Q_sT4hiiBR';
+    const STORE_KEY = 'craveory_rt_v1';
+    const DEFAULT_QRIS = '00020101021126570011ID.DANA.WWW011893600915303829969702090382996970303UMI51440014ID.CO.QRIS.WWW0215ID10266723413060303UMI5204581253033605802ID5920Craveory.id, Makanan6005Depok6105164576304360E';
 
     const DEFAULT_DATA = {
-      settings: {
-        name: 'CRAVEORY',
-        wa: '6281234567890',
-        lat: -6.402484,
-        lng: 106.794241,
-        maxCodKm: 7,
-        ongkirPerKm: 2000,
-        dpPct: 50,
-        pin: '1234',
-        qrisPayload: DEFAULT_STATIC_QRIS,
-      },
+      settings: { name: 'CRAVEORY', wa: '6281234567890', lat: -6.402484, lng: 106.794241, maxCodKm: 7, ongkirPerKm: 2000, dpPct: 50, pin: '1234', qrisPayload: DEFAULT_QRIS },
       products: [
-        {
-          id: 'p_corndog', name: 'Corndog Mozza', category: 'Savory',
-          desc: 'Varian Original atau Kentang. Glaze/topping opsional!',
-          photo: '', isBestSeller: true, soldOut: false, flavorRequired: false, maxFlavors: 1,
-          sizes: [{ label: 'Satuan', price: 16000, maxFlavors: 1 }],
-          flavors: [
-            { label: 'Original', extraBySize: {}, fillings: [{ label: 'Tanpa Glaze', extraBySize: {} }, { label: 'Choco Glaze', extraBySize: { Satuan: 2500 } }, { label: 'Cheese Glaze', extraBySize: { Satuan: 3000 } }] },
-            { label: 'Kentang', extraBySize: {}, fillings: [{ label: 'Tanpa Glaze', extraBySize: {} }, { label: 'Choco Glaze', extraBySize: { Satuan: 2500 } }] },
-          ],
-        },
-        {
-          id: 'p_cookies', name: "Thickie's Soft Cookies", category: 'Dessert',
-          desc: '1 pcs pilih 1 rasa, 4 pcs bisa mix sampai 4 rasa.',
-          photo: '', isBestSeller: true, soldOut: false, flavorRequired: true, maxFlavors: 1,
-          sizes: [
-            { label: '1 pcs', price: 15000, maxFlavors: 1 },
-            { label: '4 pcs', price: 55000, maxFlavors: 4 },
-          ],
-          flavors: [
-            { label: 'Cokelat', extraBySize: {}, fillings: [] },
-            { label: 'Tiramisu', extraBySize: { '4 pcs': 4000 }, fillings: [] },
-            { label: 'Matcha', extraBySize: { '4 pcs': 4000 }, fillings: [] },
-          ],
-        },
-        {
-          id: 'p_bunmeup', name: 'BunMeUp', category: 'Dessert',
-          desc: 'Pilih varian & filling dengan harga per ukuran (contoh: Mini Box vs Box).',
-          photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, maxFlavors: 1,
-          sizes: [
-            { label: 'Mini Box [7 pcs]', price: 24000, maxFlavors: 1 },
-            { label: 'Box [20 pcs]', price: 65000, maxFlavors: 2 },
-          ],
-          flavors: [
-            {
-              label: 'Matcha Flow',
-              extraBySize: { 'Mini Box [7 pcs]': 0, 'Box [20 pcs]': 5000 },
-              fillings: [
-                { label: 'Mozza', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } },
-                { label: 'Choco', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } },
-              ],
-            },
-            {
-              label: 'Choco Rush',
-              extraBySize: { 'Mini Box [7 pcs]': 0, 'Box [20 pcs]': 5000 },
-              fillings: [
-                { label: 'Mozza', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } },
-                { label: 'Choco', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } },
-              ],
-            },
-          ],
-        },
+        { id: 'p_cookies', name: "Thickie's Soft Cookies", category: 'Dessert', desc: '1 pcs pilih 1 rasa, 4 pcs mix 4 rasa.', photo: '', isBestSeller: true, soldOut: false, flavorRequired: true, maxFlavors: 1, sizes: [{ label: '1 pcs', price: 15000, maxFlavors: 1 }, { label: '4 pcs', price: 55000, maxFlavors: 4 }], flavors: [{ label: 'Cokelat', extraBySize: {}, fillings: [] }, { label: 'Tiramisu', extraBySize: { '4 pcs': 4000 }, fillings: [] }] },
+        { id: 'p_bunmeup', name: 'BunMeUp', category: 'Dessert', desc: 'Varian & filling sesuai ukuran.', photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, maxFlavors: 1, sizes: [{ label: 'Mini Box [7 pcs]', price: 24000, maxFlavors: 1 }, { label: 'Box [20 pcs]', price: 65000, maxFlavors: 2 }], flavors: [{ label: 'Matcha Flow', extraBySize: {}, fillings: [{ label: 'Mozza', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } }] }] },
       ],
-      orders: [],
-      expenses: [],
+      orders: [], expenses: [],
     };
 
-    let state = loadState();
-    let cart = [];
-    let activeCategory = 'Semua';
-    let currentPmProduct = null, pmSizeIdx = 0, pmFlavorIdxs = [], pmFillingIdx = -1, pmQty = 1;
-    let map = null, userMarker = null, storeMarker = null;
-    let currentDistanceKm = null, currentProofBase64 = '', currentPePhoto = '';
-    let bestSellerChart = null, paymentChart = null;
-    let isAdminLoggedIn = false;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-          ...parsed,
-          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
-        };
-      } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
-      }
-    }
-    function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-      catch { alert('Memori browser penuh! Coba perkecil foto produk.'); }
-    }
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || structuredClone(DEFAULT_DATA);
+    let cart = [], activeCategory = 'Semua', currentPmProduct = null, pmSizeIdx = 0, pmFlavorIdxs = [], pmFillingIdx = -1, pmQty = 1;
+    let map = null, userMarker = null, currentDistanceKm = null, currentProofBase64 = '', isAdminLoggedIn = false, bestSellerChart = null;
     const fmtRp = (n) => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
+    const isCloudEnabled = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
-    function getExtraForSize(obj, sizeLabel) {
-      if (!obj) return 0;
-      const mapObj = obj.extraBySize || {};
-      if (sizeLabel && Object.prototype.hasOwnProperty.call(mapObj, sizeLabel)) return Number(mapObj[sizeLabel]) || 0;
-      if (Object.prototype.hasOwnProperty.call(mapObj, '*')) return Number(mapObj['*']) || 0;
-      return Number(obj.extra) || 0;
-    }
-
-    function getEffectiveMaxFlavors(product, sizeObj) {
-      if (sizeObj && sizeObj.maxFlavors !== '' && sizeObj.maxFlavors !== null && sizeObj.maxFlavors !== undefined) {
-        const n = parseInt(sizeObj.maxFlavors, 10);
-        if (!isNaN(n) && n >= 0) return n;
-      }
-      return typeof product.maxFlavors === 'number' ? product.maxFlavors : 1;
-    }
-
-    // ==================== QRIS DINAMIS ====================
-    function crc16Ccitt(str) {
-      let crc = 0xFFFF;
-      for (let i = 0; i < str.length; i++) {
-        crc ^= str.charCodeAt(i) << 8;
-        for (let j = 0; j < 8; j++) {
-          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-          crc &= 0xFFFF;
+    async function pullCloudState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      if (!isCloudEnabled()) { document.getElementById('sync-status').textContent = '• Lokal'; return; }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main&select=data`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+        });
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0]?.data?.products?.length) {
+          state = { ...structuredClone(DEFAULT_DATA), ...rows[0].data, settings: { ...DEFAULT_DATA.settings, ...(rows[0].data.settings || {}) } };
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
         }
-      }
+        document.getElementById('sync-status').textContent = '• Live';
+      } catch { document.getElementById('sync-status').textContent = '• Offline'; }
+    }
+
+    async function pushCloudState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      if (!isCloudEnabled()) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main`, {
+          method: 'PATCH',
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ data: state, updated_at: new Date().toISOString() }),
+        });
+        document.getElementById('sync-status').textContent = '• Live';
+      } catch { alert('Gagal sinkron ke cloud, tersimpan lokal.'); }
+    }
+
+    function crc16(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) { crc ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1); crc &= 0xFFFF; }
       return crc.toString(16).toUpperCase().padStart(4, '0');
     }
-    function buildDynamicQris(staticQris, amount) {
-      const amt = Math.round(Number(amount) || 0);
-      const clean = (staticQris || '').trim();
-      if (!clean || amt <= 0) return '';
-      let base = clean.replace('010211', '010212');
-      const idx = base.lastIndexOf('6304');
-      if (idx !== -1) base = base.slice(0, idx);
-      const amtStr = String(amt);
-      const tag54 = '54' + String(amtStr.length).padStart(2, '0') + amtStr;
-      const payload = base + tag54 + '6304';
-      return payload + crc16Ccitt(payload);
-    }
     function renderDynamicQris(amount) {
-      const box = document.getElementById('qris-dynamic-box');
-      const target = document.getElementById('qris-canvas');
-      const label = document.getElementById('qris-amount-label');
-      if (!box || !target || typeof QRCode === 'undefined') return;
-      const dyn = buildDynamicQris(state.settings.qrisPayload, amount);
-      if (!dyn) { box.classList.add('hidden'); return; }
-      target.innerHTML = '';
-      new QRCode(target, { text: dyn, width: 176, height: 176 });
-      label.textContent = 'Nominal otomatis: ' + fmtRp(amount);
-      box.classList.remove('hidden');
+      const box = document.getElementById('qris-dynamic-box'), target = document.getElementById('qris-canvas'), label = document.getElementById('qris-amount-label');
+      const amt = Math.round(Number(amount) || 0), raw = (state.settings.qrisPayload || DEFAULT_QRIS).trim();
+      if (!amt || !raw || typeof QRCode === 'undefined') return box.classList.add('hidden');
+      let base = raw.replace('010211', '010212');
+      const i = base.lastIndexOf('6304'); if (i !== -1) base = base.slice(0, i);
+      const s = String(amt), payload = base + '54' + String(s.length).padStart(2, '0') + s + '6304';
+      target.innerHTML = ''; new QRCode(target, { text: payload + crc16(payload), width: 170, height: 170 });
+      label.textContent = 'Nominal otomatis: ' + fmtRp(amt); box.classList.remove('hidden');
     }
 
-    // ==================== ROUTING ====================
     function handleRoute() {
-      const isAdminHash = window.location.hash === '#admin';
-      document.getElementById('customer-view').classList.toggle('hidden', isAdminHash);
-      document.getElementById('admin-login-view').classList.toggle('hidden', !isAdminHash || isAdminLoggedIn);
-      document.getElementById('admin-view').classList.toggle('hidden', !isAdminHash || !isAdminLoggedIn);
-      if (isAdminHash && isAdminLoggedIn) renderAdminAll();
-      else if (!isAdminHash) renderCustomerAll();
+      const isAdmin = window.location.hash === '#admin';
+      document.getElementById('customer-view').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-login-view').classList.toggle('hidden', !isAdmin || isAdminLoggedIn);
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin || !isAdminLoggedIn);
+      if (isAdmin && isAdminLoggedIn) renderAdminAll(); else if (!isAdmin) renderCustomerAll();
     }
     window.addEventListener('hashchange', handleRoute);
 
-    // ==================== CUSTOMER ====================
+    const getExtra = (obj, sizeLabel) => obj?.extraBySize?.[sizeLabel] ?? obj?.extraBySize?.['*'] ?? 0;
+    const getMaxFl = (p, s) => (s?.maxFlavors !== '' && s?.maxFlavors !== undefined) ? Number(s.maxFlavors) : (p.maxFlavors ?? 1);
+
     function renderCustomerAll() {
       document.getElementById('store-name-header').textContent = state.settings.name;
-      document.getElementById('hero-cod-km').textContent = '0–' + state.settings.maxCodKm;
-      document.getElementById('hero-cod-km2').textContent = state.settings.maxCodKm;
-      const cats = ['Semua', ...new Set(state.products.map(p => p.category || 'Lainnya'))];
-      document.getElementById('category-tabs').innerHTML = cats.map(c =>
-        `<button onclick="activeCategory='${c}';renderCustomerAll()" class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${activeCategory === c ? 'bg-espresso text-cream' : 'bg-white text-espresso/80 border border-espresso/15'}">${c}</button>`
-      ).join('');
-      const filtered = activeCategory === 'Semua' ? [...state.products] : state.products.filter(p => (p.category || 'Lainnya') === activeCategory);
-      filtered.sort((a, b) => (a.soldOut ? 1 : 0) - (b.soldOut ? 1 : 0) || (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
-
-      document.getElementById('product-grid').innerHTML = filtered.map(p => {
-        const minPrice = Math.min(...(p.sizes || [{ price: 0 }]).map(s => s.price));
-        return `
-          <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl overflow-hidden border ${p.soldOut ? 'border-stone-300 opacity-75' : (p.isBestSeller ? 'border-amber-400 ring-1 ring-amber-200' : 'border-espresso/10')} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
-            <div class="aspect-[4/3] bg-sand relative overflow-hidden">
-              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-espresso/30 text-xs font-medium">${p.name}</div>`}
-              <span class="absolute top-2 left-2 bg-cream/90 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">${p.category || 'Menu'}</span>
-              ${p.soldOut ? `<span class="absolute top-2 right-2 bg-stone-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Sold Out</span>` : (p.isBestSeller ? `<span class="absolute top-2 right-2 bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">⭐ Best Seller</span>` : '')}
-            </div>
-            <div class="p-3 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="font-bold text-sm text-espresso leading-snug line-clamp-1">${p.name}</h3>
-                <p class="text-[11px] text-espresso/60 line-clamp-2 mt-0.5">${p.desc || ''}</p>
-              </div>
-              <div class="flex items-center justify-between mt-3 pt-2 border-t border-espresso/5">
-                <span class="text-xs font-bold text-terracotta">Mulai ${fmtRp(minPrice)}</span>
-                <span class="${p.soldOut ? 'bg-stone-400 text-white' : 'bg-espresso text-cream'} text-[10px] font-bold px-2.5 py-1 rounded-full">${p.soldOut ? 'Habis' : 'Pilih'}</span>
-              </div>
-            </div>
-          </div>`;
+      document.getElementById('hero-cod-km').textContent = state.settings.maxCodKm;
+      const cats = ['Semua', ...new Set(state.products.map(p => p.category || 'Menu'))];
+      document.getElementById('category-tabs').innerHTML = cats.map(c => `<button onclick="activeCategory='${c}';renderCustomerAll()" class="px-4 py-1.5 rounded-full text-xs font-semibold ${activeCategory === c ? 'bg-espresso text-cream' : 'bg-white text-espresso border'}">${c}</button>`).join('');
+      const list = (activeCategory === 'Semua' ? [...state.products] : state.products.filter(p => (p.category || 'Menu') === activeCategory)).sort((a, b) => (a.soldOut ? 1 : 0) - (b.soldOut ? 1 : 0) || (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+      document.getElementById('product-grid').innerHTML = list.map(p => {
+        const minP = Math.min(...(p.sizes || [{ price: 0 }]).map(s => s.price));
+        return `<div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl overflow-hidden border ${p.soldOut ? 'opacity-65' : ''} cursor-pointer flex flex-col">
+          <div class="aspect-[4/3] bg-sand relative">${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : `<div class="h-full flex items-center justify-center text-xs text-espresso/40">${p.name}</div>`}${p.soldOut ? '<span class="absolute top-2 right-2 bg-stone-800 text-white text-[10px] px-2 py-0.5 rounded-full">Sold Out</span>' : (p.isBestSeller ? '<span class="absolute top-2 right-2 bg-amber-400 text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>' : '')}</div>
+          <div class="p-3 flex-1 flex flex-col justify-between"><h3 class="font-bold text-sm">${p.name}</h3><div class="flex justify-between items-center mt-2"><span class="text-xs font-bold text-terracotta">Mulai ${fmtRp(minP)}</span><span class="bg-espresso text-cream text-[10px] px-2.5 py-1 rounded-full">${p.soldOut ? 'Habis' : 'Pilih'}</span></div></div>
+        </div>`;
       }).join('');
-      updateCartBadge();
+      document.getElementById('cart-badge').textContent = cart.reduce((a, b) => a + b.qty, 0);
     }
 
     function openProductModal(id) {
-      currentPmProduct = state.products.find(p => p.id === id);
-      if (!currentPmProduct) return;
-      pmSizeIdx = 0;
-      const req = currentPmProduct.flavorRequired !== false;
-      pmFlavorIdxs = (req && (currentPmProduct.flavors || []).length > 0) ? [0] : [];
-      pmFillingIdx = -1;
-      pmQty = 1;
+      currentPmProduct = state.products.find(p => p.id === id); if (!currentPmProduct) return;
+      pmSizeIdx = 0; pmFlavorIdxs = (currentPmProduct.flavorRequired !== false && currentPmProduct.flavors?.length) ? [0] : []; pmFillingIdx = -1; pmQty = 1;
       document.getElementById('pm-title').textContent = currentPmProduct.name;
-      document.getElementById('pm-bestseller-badge').classList.toggle('hidden', !currentPmProduct.isBestSeller || !!currentPmProduct.soldOut);
-      document.getElementById('pm-soldout-badge').classList.toggle('hidden', !currentPmProduct.soldOut);
       document.getElementById('pm-desc').textContent = currentPmProduct.desc || '';
-      document.getElementById('pm-note').value = '';
-      const addBtn = document.getElementById('pm-add-btn');
-      addBtn.disabled = !!currentPmProduct.soldOut;
-      addBtn.classList.toggle('opacity-50', !!currentPmProduct.soldOut);
+      document.getElementById('pm-soldout-badge').classList.toggle('hidden', !currentPmProduct.soldOut);
+      document.getElementById('pm-bestseller-badge').classList.toggle('hidden', !currentPmProduct.isBestSeller || !!currentPmProduct.soldOut);
+      document.getElementById('pm-add-btn').disabled = !!currentPmProduct.soldOut;
       const img = document.getElementById('pm-img'), ph = document.getElementById('pm-img-placeholder');
-      if (currentPmProduct.photo) { img.src = currentPmProduct.photo; img.classList.remove('hidden'); ph.classList.add('hidden'); }
-      else { img.classList.add('hidden'); ph.classList.remove('hidden'); }
-      renderPmOptions();
-      document.getElementById('product-modal').classList.remove('hidden');
+      if (currentPmProduct.photo) { img.src = currentPmProduct.photo; img.classList.remove('hidden'); ph.classList.add('hidden'); } else { img.classList.add('hidden'); ph.classList.remove('hidden'); }
+      renderPmOptions(); document.getElementById('product-modal').classList.remove('hidden');
     }
     function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
-
-    function selectPmSize(idx) {
-      pmSizeIdx = idx;
-      const maxFl = getEffectiveMaxFlavors(currentPmProduct, currentPmProduct.sizes[pmSizeIdx]);
-      if (maxFl > 0 && pmFlavorIdxs.length > maxFl) pmFlavorIdxs = pmFlavorIdxs.slice(0, maxFl);
-      renderPmOptions();
-    }
-    function togglePmFlavor(idx) {
-      const req = currentPmProduct.flavorRequired !== false;
-      const maxFl = getEffectiveMaxFlavors(currentPmProduct, currentPmProduct.sizes[pmSizeIdx]);
-      const pos = pmFlavorIdxs.indexOf(idx);
-      if (maxFl === 1) {
-        if (!req && pos >= 0) { pmFlavorIdxs = []; pmFillingIdx = -1; }
-        else { pmFlavorIdxs = [idx]; pmFillingIdx = -1; }
-      } else {
-        if (pos >= 0) {
-          if (req && pmFlavorIdxs.length <= 1) return;
-          pmFlavorIdxs.splice(pos, 1);
-        } else {
-          if (maxFl > 0 && pmFlavorIdxs.length >= maxFl) return alert(`Maksimal pilih ${maxFl} rasa/varian.`);
-          pmFlavorIdxs.push(idx);
-        }
-      }
+    function togglePmFlavor(i) {
+      const req = currentPmProduct.flavorRequired !== false, max = getMaxFl(currentPmProduct, currentPmProduct.sizes[pmSizeIdx]), pos = pmFlavorIdxs.indexOf(i);
+      if (max === 1) { pmFlavorIdxs = (!req && pos >= 0) ? [] : [i]; pmFillingIdx = -1; }
+      else if (pos >= 0) { if (!req || pmFlavorIdxs.length > 1) pmFlavorIdxs.splice(pos, 1); }
+      else if (!max || pmFlavorIdxs.length < max) pmFlavorIdxs.push(i);
       renderPmOptions();
     }
     function renderPmOptions() {
-      const sizes = currentPmProduct.sizes || [];
-      const activeSize = sizes[pmSizeIdx] || { label: 'Standard', price: 0 };
-      document.getElementById('pm-sizes').innerHTML = sizes.map((s, i) => {
-        const m = getEffectiveMaxFlavors(currentPmProduct, s);
-        return `<button onclick="selectPmSize(${i})" class="p-2.5 rounded-xl border text-left text-xs transition ${pmSizeIdx === i ? 'border-espresso bg-espresso/5 font-bold' : 'border-espresso/15 bg-white'}">
-          <div>${s.label}</div><div class="text-terracotta">${fmtRp(s.price)}</div>
-          <div class="text-[10px] text-espresso/60 mt-0.5">${m === 0 ? 'Mix bebas' : 'Maks ' + m + ' rasa'}</div>
-        </button>`;
-      }).join('');
-
-      const flavors = currentPmProduct.flavors || [];
-      const flSec = document.getElementById('pm-flavor-section');
-      const req = currentPmProduct.flavorRequired !== false;
-      const maxFl = getEffectiveMaxFlavors(currentPmProduct, activeSize);
-      if (flavors.length === 0) flSec.classList.add('hidden');
-      else {
-        flSec.classList.remove('hidden');
-        document.getElementById('pm-flavor-limit-label').textContent = `${req ? 'Wajib' : 'Opsional'} • ${maxFl === 0 ? 'Bebas' : 'Maks ' + maxFl}`;
-        document.getElementById('pm-flavors').innerHTML = flavors.map((f, i) => {
-          const selected = pmFlavorIdxs.includes(i);
-          const extra = getExtraForSize(f, activeSize.label);
-          return `<button onclick="togglePmFlavor(${i})" class="px-3 py-1.5 rounded-full border text-xs transition ${selected ? 'border-espresso bg-espresso text-cream font-bold' : 'border-espresso/20 bg-white'}">
-            ${selected ? '✓ ' : ''}${f.label}${extra > 0 ? ` (+${fmtRp(extra)})` : ''}
-          </button>`;
-        }).join('');
-      }
-
-      const fillSec = document.getElementById('pm-filling-section');
-      const activeFlavor = pmFlavorIdxs.length === 1 ? flavors[pmFlavorIdxs[0]] : null;
-      const fillings = activeFlavor?.fillings || [];
-      if (fillings.length > 0) {
-        fillSec.classList.remove('hidden');
-        document.getElementById('pm-fillings').innerHTML = fillings.map((fl, i) => {
-          const extra = getExtraForSize(fl, activeSize.label);
-          const sel = pmFillingIdx === i;
-          return `<button onclick="pmFillingIdx=${sel ? -1 : i};renderPmOptions()" class="px-3 py-1.5 rounded-full border text-xs transition ${sel ? 'border-terracotta bg-terracotta text-white font-bold' : 'border-espresso/20 bg-white'}">
-            ${sel ? '✓ ' : ''}${fl.label}${extra > 0 ? ` (+${fmtRp(extra)})` : ''}
-          </button>`;
-        }).join('');
-      } else fillSec.classList.add('hidden');
-
+      const sizes = currentPmProduct.sizes || [], sz = sizes[pmSizeIdx] || { label: 'Standard', price: 0 }, flavors = currentPmProduct.flavors || [];
+      document.getElementById('pm-sizes').innerHTML = sizes.map((s, i) => `<button onclick="pmSizeIdx=${i};renderPmOptions()" class="p-2.5 rounded-xl border text-left text-xs ${pmSizeIdx === i ? 'border-espresso bg-espresso/5 font-bold' : 'bg-white'}"><div>${s.label}</div><div class="text-terracotta">${fmtRp(s.price)}</div></button>`).join('');
+      document.getElementById('pm-flavor-limit-label').textContent = `${currentPmProduct.flavorRequired === false ? 'Opsional' : 'Wajib'} • Maks ${getMaxFl(currentPmProduct, sz) || 'Bebas'}`;
+      document.getElementById('pm-flavors').innerHTML = flavors.map((f, i) => `<button onclick="togglePmFlavor(${i})" class="px-3 py-1.5 rounded-full border text-xs ${pmFlavorIdxs.includes(i) ? 'bg-espresso text-cream font-bold' : 'bg-white'}">${f.label}${getExtra(f, sz.label) ? ' +' + fmtRp(getExtra(f, sz.label)) : ''}</button>`).join('');
+      const fillings = (pmFlavorIdxs.length === 1 ? flavors[pmFlavorIdxs[0]]?.fillings : []) || [];
+      document.getElementById('pm-filling-section').classList.toggle('hidden', !fillings.length);
+      document.getElementById('pm-fillings').innerHTML = fillings.map((fl, i) => `<button onclick="pmFillingIdx=${pmFillingIdx === i ? -1 : i};renderPmOptions()" class="px-3 py-1.5 rounded-full border text-xs ${pmFillingIdx === i ? 'bg-terracotta text-white font-bold' : 'bg-white'}">${fl.label}${getExtra(fl, sz.label) ? ' +' + fmtRp(getExtra(fl, sz.label)) : ''}</button>`).join('');
       document.getElementById('pm-qty').textContent = pmQty;
-      const flExtra = pmFlavorIdxs.reduce((sum, idx) => sum + getExtraForSize(flavors[idx], activeSize.label), 0);
-      const fillExtra = (fillings.length > 0 && pmFillingIdx >= 0) ? getExtraForSize(fillings[pmFillingIdx], activeSize.label) : 0;
-      const unit = (activeSize.price || 0) + flExtra + fillExtra;
+      const unit = (sz.price || 0) + pmFlavorIdxs.reduce((a, i) => a + getExtra(flavors[i], sz.label), 0) + (pmFillingIdx >= 0 ? getExtra(fillings[pmFillingIdx], sz.label) : 0);
       document.getElementById('pm-total').textContent = fmtRp(unit * pmQty);
     }
     function changePmQty(d) { pmQty = Math.max(1, pmQty + d); renderPmOptions(); }
-
     function confirmAddToCart() {
-      if (currentPmProduct.soldOut) return alert('Menu ini sedang Sold Out.');
-      const req = currentPmProduct.flavorRequired !== false;
-      const flavors = currentPmProduct.flavors || [];
-      if (req && flavors.length > 0 && pmFlavorIdxs.length === 0) return alert('Pilih minimal 1 rasa/varian dulu ya.');
-      const size = currentPmProduct.sizes[pmSizeIdx] || { label: 'Standard', price: 0 };
+      if (currentPmProduct.soldOut) return;
+      const flavors = currentPmProduct.flavors || [], sz = currentPmProduct.sizes[pmSizeIdx] || { label: 'Standard', price: 0 };
+      if (currentPmProduct.flavorRequired !== false && flavors.length && !pmFlavorIdxs.length) return alert('Pilih varian dulu.');
       const chosen = pmFlavorIdxs.map(i => flavors[i]).filter(Boolean);
-      const flavorLabel = chosen.map(f => f.label).join(' + ');
-      const flExtra = chosen.reduce((sum, f) => sum + getExtraForSize(f, size.label), 0);
-      let fillingLabel = '', fillExtra = 0;
-      if (chosen.length === 1 && (chosen[0].fillings || []).length > 0 && pmFillingIdx >= 0) {
-        const fl = chosen[0].fillings[pmFillingIdx];
-        fillingLabel = fl.label;
-        fillExtra = getExtraForSize(fl, size.label);
-      }
-      cart.push({
-        id: Date.now() + Math.random(),
-        productId: currentPmProduct.id,
-        name: currentPmProduct.name,
-        size: size.label,
-        flavor: flavorLabel,
-        filling: fillingLabel,
-        note: document.getElementById('pm-note').value.trim(),
-        qty: pmQty,
-        unitPrice: (size.price || 0) + flExtra + fillExtra,
-      });
-      updateCartBadge();
-      closeProductModal();
+      const filling = (chosen.length === 1 && pmFillingIdx >= 0) ? chosen[0].fillings?.[pmFillingIdx] : null;
+      const unitPrice = (sz.price || 0) + chosen.reduce((a, f) => a + getExtra(f, sz.label), 0) + (filling ? getExtra(filling, sz.label) : 0);
+      cart.push({ id: Date.now(), name: currentPmProduct.name, size: sz.label, flavor: chosen.map(f => f.label).join(' + '), filling: filling?.label || '', note: document.getElementById('pm-note').value.trim(), qty: pmQty, unitPrice });
+      closeProductModal(); renderCustomerAll();
     }
-    function updateCartBadge() { document.getElementById('cart-badge').textContent = cart.reduce((a, b) => a + b.qty, 0); }
 
-    // ==================== CART & CHECKOUT ====================
-    function openCartModal() {
-      renderCartItems();
-      document.getElementById('cart-modal').classList.remove('hidden');
-      if (cart.length > 0) setTimeout(initMap, 250);
-    }
+    function openCartModal() { renderCartItems(); document.getElementById('cart-modal').classList.remove('hidden'); if (cart.length) setTimeout(initMap, 200); }
     function closeCartModal() { document.getElementById('cart-modal').classList.add('hidden'); }
     function renderCartItems() {
-      const listEl = document.getElementById('cart-items-list'), formEl = document.getElementById('checkout-form'), btnEl = document.getElementById('co-submit-btn');
-      if (cart.length === 0) {
-        listEl.innerHTML = `<p class="text-center text-espresso/60 py-8">Keranjang masih kosong.</p>`;
-        formEl.classList.add('hidden'); btnEl.classList.add('hidden'); return;
-      }
-      formEl.classList.remove('hidden'); btnEl.classList.remove('hidden');
-      listEl.innerHTML = cart.map((it, i) => `
-        <div class="bg-white p-3 rounded-2xl border border-espresso/10 flex justify-between gap-2">
-          <div>
-            <p class="font-bold text-espresso">${it.name} (${it.size})</p>
-            ${it.flavor ? `<p class="text-[11px] text-espresso/70">Varian: ${it.flavor}</p>` : ''}
-            ${it.filling ? `<p class="text-[11px] text-terracotta font-semibold">Filling: ${it.filling}</p>` : ''}
-            ${it.note ? `<p class="text-[10px] italic text-espresso/60">Catatan: ${it.note}</p>` : ''}
-            <p class="text-terracotta font-bold mt-1">${fmtRp(it.unitPrice)} x ${it.qty} = ${fmtRp(it.unitPrice * it.qty)}</p>
-          </div>
-          <button onclick="cart.splice(${i},1);updateCartBadge();renderCartItems()" class="text-red-700 font-bold text-xs self-start">Hapus</button>
-        </div>`).join('');
+      const empty = !cart.length;
+      document.getElementById('checkout-form').classList.toggle('hidden', empty); document.getElementById('co-submit-btn').classList.toggle('hidden', empty);
+      document.getElementById('cart-items-list').innerHTML = empty ? '<p class="text-center py-6 text-espresso/60">Keranjang kosong.</p>' : cart.map((it, i) => `<div class="bg-white p-3 rounded-2xl flex justify-between"><div><p class="font-bold">${it.name} (${it.size})</p><p class="text-[11px] text-espresso/70">${it.flavor || ''} ${it.filling ? '• ' + it.filling : ''}</p><p class="text-terracotta font-bold">${fmtRp(it.unitPrice * it.qty)}</p></div><button onclick="cart.splice(${i},1);renderCartItems();renderCustomerAll()" class="text-red-700 font-bold">Hapus</button></div>`).join('');
       updateCheckoutTotals();
     }
     function initMap() {
-      const mapEl = document.getElementById('map');
-      if (!mapEl || typeof L === 'undefined') return;
-      if (map) { map.invalidateSize(); return; }
+      if (map || typeof L === 'undefined') return map?.invalidateSize();
       map = L.map('map').setView([state.settings.lat, state.settings.lng], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
-      storeMarker = L.marker([state.settings.lat, state.settings.lng]).addTo(map).bindPopup('Toko CRAVEORY');
-      map.on('click', (e) => setPinLocation(e.latlng.lat, e.latlng.lng));
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      map.on('click', (e) => {
+        if (userMarker) userMarker.setLatLng(e.latlng); else userMarker = L.marker(e.latlng).addTo(map);
+        const R = 6371, dLat = (e.latlng.lat - state.settings.lat) * Math.PI / 180, dLon = (e.latlng.lng - state.settings.lng) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(state.settings.lat * Math.PI / 180) * Math.cos(e.latlng.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+        currentDistanceKm = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+        document.getElementById('co-distance-label').textContent = currentDistanceKm + ' km'; updateCheckoutTotals();
+      });
     }
-    function useMyLocation() {
-      if (!navigator.geolocation) return alert('GPS tidak didukung.');
-      navigator.geolocation.getCurrentPosition(
-        (pos) => { if (map) map.setView([pos.coords.latitude, pos.coords.longitude], 15); setPinLocation(pos.coords.latitude, pos.coords.longitude); },
-        () => alert('Gagal ambil GPS. Ketuk peta atau isi km manual.')
-      );
-    }
-    function calcKm(lat1, lon1, lat2, lon2) {
-      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-    function setPinLocation(lat, lng) {
-      if (userMarker) userMarker.setLatLng([lat, lng]);
-      else if (map) userMarker = L.marker([lat, lng]).addTo(map).bindPopup('Lokasimu');
-      currentDistanceKm = Math.round(calcKm(state.settings.lat, state.settings.lng, lat, lng) * 10) / 10;
-      document.getElementById('co-distance-label').textContent = currentDistanceKm + ' km';
-      document.getElementById('co-distance-manual').value = currentDistanceKm;
-      updateCheckoutTotals();
-    }
-    function setManualDistance(val) {
-      const v = parseFloat(val);
-      if (!isNaN(v) && v >= 0) { currentDistanceKm = v; document.getElementById('co-distance-label').textContent = v + ' km'; updateCheckoutTotals(); }
-    }
+    function useMyLocation() { navigator.geolocation?.getCurrentPosition(p => { map?.setView([p.coords.latitude, p.coords.longitude], 15); currentDistanceKm = 1; updateCheckoutTotals(); }); }
+    function setManualDistance(v) { currentDistanceKm = Math.max(0, parseFloat(v) || 0); document.getElementById('co-distance-label').textContent = currentDistanceKm + ' km'; updateCheckoutTotals(); }
     function updateCheckoutTotals() {
-      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0);
-      const courierEl = document.getElementById('co-courier'), payEl = document.getElementById('co-payment'), warnEl = document.getElementById('co-distance-warning');
-      const dist = currentDistanceKm ?? 0;
-      const overMax = dist > state.settings.maxCodKm;
-      if (overMax) {
-        warnEl.classList.remove('hidden');
-        warnEl.textContent = `Jarak ${dist} km di luar batas COD (${state.settings.maxCodKm} km). Wajib kurir instan & QRIS penuh.`;
-        if (courierEl.value === 'COD') courierEl.value = 'GoSend';
-        payEl.value = 'QRIS_DYNAMIC'; payEl.disabled = true;
-      } else { warnEl.classList.add('hidden'); payEl.disabled = false; }
-      const ongkir = courierEl.value === 'COD' ? Math.round(dist * state.settings.ongkirPerKm) : 0;
-      const grand = subtotal + ongkir;
-      const payNow = payEl.value === 'COD_DP' ? Math.round(grand * (state.settings.dpPct / 100)) : grand;
-      document.getElementById('co-subtotal').textContent = fmtRp(subtotal);
-      document.getElementById('co-ongkir').textContent = fmtRp(ongkir);
-      document.getElementById('co-grand-total').textContent = fmtRp(grand);
-      document.getElementById('co-pay-label').textContent = payEl.value === 'COD_DP' ? `Wajib DP (${state.settings.dpPct}%):` : 'Wajib Bayar QRIS (100%):';
-      document.getElementById('co-pay-now').textContent = fmtRp(payNow);
+      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0), dist = currentDistanceKm ?? 0, courier = document.getElementById('co-courier'), pay = document.getElementById('co-payment');
+      const over = dist > state.settings.maxCodKm;
+      document.getElementById('co-distance-warning').classList.toggle('hidden', !over);
+      if (over) { if (courier.value === 'COD') courier.value = 'GoSend'; pay.value = 'QRIS_DYNAMIC'; pay.disabled = true; } else pay.disabled = false;
+      const ongkir = courier.value === 'COD' ? Math.round(dist * state.settings.ongkirPerKm) : 0, grand = subtotal + ongkir;
+      const payNow = pay.value === 'COD_DP' ? Math.round(grand * (state.settings.dpPct / 100)) : grand;
+      document.getElementById('co-subtotal').textContent = fmtRp(subtotal); document.getElementById('co-ongkir').textContent = fmtRp(ongkir);
+      document.getElementById('co-grand-total').textContent = fmtRp(grand); document.getElementById('co-pay-now').textContent = fmtRp(payNow);
       renderDynamicQris(payNow);
     }
-    function compressImage(file, maxW, quality, cb) {
-      const r = new FileReader();
-      r.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          const s = Math.min(1, maxW / img.width);
-          c.width = img.width * s; c.height = img.height * s;
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          cb(c.toDataURL('image/jpeg', quality));
-        };
-        img.src = e.target.result;
-      };
-      r.readAsDataURL(file);
-    }
-    function handleProofUpload(e) {
-      const f = e.target.files[0]; if (!f) return;
-      compressImage(f, 640, 0.75, (d) => { currentProofBase64 = d; const img = document.getElementById('co-proof-preview'); img.src = d; img.classList.remove('hidden'); });
-    }
-    function submitOrder() {
+    function handleProofUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { currentProofBase64 = r.result; const img = document.getElementById('co-proof-preview'); img.src = r.result; img.classList.remove('hidden'); }; r.readAsDataURL(f); }
+    async function submitOrder() {
       const name = document.getElementById('co-name').value.trim(), phone = document.getElementById('co-phone').value.trim(), address = document.getElementById('co-address').value.trim();
-      if (!name || !phone || !address) return alert('Lengkapi nama, no WA, dan alamat.');
-      if (currentDistanceKm === null) return alert('Pilih lokasi di peta atau isi jarak km.');
-      const courier = document.getElementById('co-courier').value, payment = document.getElementById('co-payment').value;
-      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0);
-      const ongkir = courier === 'COD' ? Math.round(currentDistanceKm * state.settings.ongkirPerKm) : 0;
-      const grandTotal = subtotal + ongkir;
-      const payNow = payment === 'COD_DP' ? Math.round(grandTotal * (state.settings.dpPct / 100)) : grandTotal;
-      const order = { id: 'CRV-' + Date.now().toString().slice(-6), date: new Date().toISOString(), customer: name, phone, address, distanceKm: currentDistanceKm, courier, payment, items: [...cart], subtotal, ongkir, grandTotal, payNow, proof: currentProofBase64, status: 'PENDING' };
-      state.orders.unshift(order); saveState();
-      const lines = order.items.map(it => `- ${it.name} (${it.size})${it.flavor ? ' Varian: ' + it.flavor : ''}${it.filling ? ' — Filling: ' + it.filling : ''} x${it.qty} = ${fmtRp(it.unitPrice * it.qty)}${it.note ? ' [' + it.note + ']' : ''}`).join('\n');
-      const msg = `Halo *${state.settings.name}*! Saya sudah bayar QRIS:\n\nID: *${order.id}*\nNama: ${name}\nAlamat: ${address} (${currentDistanceKm} km)\nPengiriman: ${courier}\nBayar: ${payment === 'COD_DP' ? 'DP ' + fmtRp(payNow) : 'QRIS Full ' + fmtRp(grandTotal)}\n\n*Pesanan:*\n${lines}\n\n*Total: ${fmtRp(grandTotal)}*`;
+      if (!name || !phone || !address) return alert('Lengkapi data.');
+      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0), ongkir = document.getElementById('co-courier').value === 'COD' ? Math.round((currentDistanceKm || 0) * state.settings.ongkirPerKm) : 0, grandTotal = subtotal + ongkir;
+      const order = { id: 'CRV-' + Date.now().toString().slice(-6), customer: name, phone, address, items: [...cart], grandTotal, status: 'PENDING', proof: currentProofBase64 };
+      state.orders.unshift(order); await pushCloudState();
+      const msg = `Halo *${state.settings.name}*! Order *${order.id}* (${name}) Total *${fmtRp(grandTotal)}*:\n` + order.items.map(i => `- ${i.name} (${i.size}) ${i.flavor || ''} ${i.filling || ''} x${i.qty}`).join('\n');
       window.open(`https://wa.me/${state.settings.wa}?text=${encodeURIComponent(msg)}`, '_blank');
-      cart = []; currentProofBase64 = ''; updateCartBadge(); closeCartModal();
+      cart = []; closeCartModal(); renderCustomerAll();
     }
 
-    // ==================== ADMIN ====================
-    function loginAdmin() {
-      if (document.getElementById('admin-pin-input').value === state.settings.pin) { isAdminLoggedIn = true; handleRoute(); }
-      else alert('PIN salah!');
-    }
+    function loginAdmin() { if (document.getElementById('admin-pin-input').value === state.settings.pin) { isAdminLoggedIn = true; handleRoute(); } else alert('PIN salah'); }
     function logoutAdmin() { isAdminLoggedIn = false; window.location.hash = ''; handleRoute(); }
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => { btn.classList.remove('border-terracotta', 'text-white'); btn.classList.add('border-transparent', 'text-cream/70'); });
-      const b = document.getElementById('tab-btn-' + tab); b.classList.add('border-terracotta', 'text-white'); b.classList.remove('border-transparent', 'text-cream/70');
-      if (tab === 'analytics') renderAnalytics();
+    function switchAdminTab(t) { document.querySelectorAll('.admin-tab').forEach(e => e.classList.add('hidden')); document.getElementById('tab-' + t).classList.remove('hidden'); }
+    async function renderAdminAll() {
+      await pullCloudState();
+      const acc = state.orders.filter(o => o.status === 'ACC'), omzet = acc.reduce((a, b) => a + b.grandTotal, 0);
+      document.getElementById('stat-omzet').textContent = fmtRp(omzet); document.getElementById('stat-profit').textContent = fmtRp(omzet);
+      document.getElementById('admin-orders-list').innerHTML = state.orders.map((o, i) => `<div class="bg-white p-4 rounded-2xl text-xs flex justify-between items-center"><div><b>${o.id}</b> • ${o.customer} • ${fmtRp(o.grandTotal)} (${o.status})</div>${o.status !== 'ACC' ? `<button onclick="accOrder(${i})" class="bg-espresso text-cream px-3 py-1 rounded-full font-bold">ACC</button>` : ''}</div>`).join('');
+      document.getElementById('admin-products-list').innerHTML = state.products.map(p => `<div class="bg-white p-4 rounded-2xl text-xs space-y-2"><div class="font-bold text-sm">${p.name} ${p.soldOut ? '(Sold Out)' : ''}</div><div class="flex gap-2"><button onclick="toggleSoldOut('${p.id}')" class="bg-stone-800 text-white px-3 py-1 rounded-full">${p.soldOut ? 'Tersedia' : 'Sold Out'}</button><button onclick="openProductEditor('${p.id}')" class="bg-sand px-3 py-1 rounded-full font-bold">Edit</button></div></div>`).join('');
+      const s = state.settings; ['name','wa','max-cod','ongkir-km','dp-pct','pin','qris'].forEach(k => { const el = document.getElementById('set-' + k); if (el) el.value = s[k === 'max-cod' ? 'maxCodKm' : k === 'ongkir-km' ? 'ongkirPerKm' : k === 'dp-pct' ? 'dpPct' : k === 'qris' ? 'qrisPayload' : k] ?? ''; });
     }
-    function renderAdminAll() { renderAnalytics(); renderAdminOrders(); renderAdminProducts(); loadSettingsForm(); }
-
-    function renderAnalytics() {
-      const acc = state.orders.filter(o => o.status === 'ACC');
-      const omzet = acc.reduce((a, b) => a + b.grandTotal, 0), ongkirTotal = acc.reduce((a, b) => a + (b.ongkir || 0), 0);
-      let cashTotal = 0, tfTotal = 0;
-      acc.forEach(o => { if (o.payment === 'COD_DP') { tfTotal += o.payNow; cashTotal += (o.grandTotal - o.payNow); } else tfTotal += o.grandTotal; });
-      const expTotal = state.expenses.reduce((a, b) => a + b.amount, 0);
-      document.getElementById('stat-omzet').textContent = fmtRp(omzet); document.getElementById('stat-cash').textContent = fmtRp(cashTotal);
-      document.getElementById('stat-transfer').textContent = fmtRp(tfTotal); document.getElementById('stat-ongkir').textContent = fmtRp(ongkirTotal);
-      document.getElementById('stat-expense').textContent = fmtRp(expTotal); document.getElementById('stat-profit').textContent = fmtRp(omzet - ongkirTotal - expTotal);
-      document.getElementById('expense-list').innerHTML = state.expenses.map((ex, i) => `<div class="py-2 flex justify-between"><span>${ex.title}</span><div class="flex gap-3"><span class="font-bold text-red-700">-${fmtRp(ex.amount)}</span><button onclick="state.expenses.splice(${i},1);saveState();renderAnalytics()" class="text-[10px] underline">Hapus</button></div></div>`).join('') || '<p class="text-espresso/50 py-2">Belum ada pengeluaran.</p>';
-      const counts = {}; acc.forEach(o => o.items.forEach(it => { counts[it.name] = (counts[it.name] || 0) + it.qty; }));
-      if (bestSellerChart) bestSellerChart.destroy();
-      bestSellerChart = new Chart(document.getElementById('chart-bestseller'), { type: 'bar', data: { labels: Object.keys(counts).length ? Object.keys(counts) : ['Belum ada'], datasets: [{ label: 'Qty', data: Object.values(counts).length ? Object.values(counts) : [0], backgroundColor: '#C27D56', borderRadius: 6 }] }, options: { responsive: true, plugins: { legend: { display: false } } } });
-      if (paymentChart) paymentChart.destroy();
-      paymentChart = new Chart(document.getElementById('chart-payment'), { type: 'doughnut', data: { labels: ['Cash/COD', 'QRIS/DP'], datasets: [{ data: [cashTotal || 0, tfTotal || 0], backgroundColor: ['#6E7F6B', '#4A2C2A'] }] }, options: { responsive: true } });
-    }
-    function addExpense() {
-      const title = document.getElementById('exp-title').value.trim(), amount = Number(document.getElementById('exp-amount').value);
-      if (!title || !amount) return; state.expenses.unshift({ title, amount, date: new Date().toISOString() }); saveState();
-      document.getElementById('exp-title').value = ''; document.getElementById('exp-amount').value = ''; renderAnalytics();
-    }
-
-    function renderAdminOrders() {
-      document.getElementById('orders-count').textContent = state.orders.length + ' pesanan';
-      document.getElementById('admin-orders-list').innerHTML = state.orders.map((o, i) => `
-        <div class="bg-white p-4 rounded-2xl border border-espresso/10 shadow-sm space-y-2 text-xs">
-          <div class="flex flex-wrap justify-between gap-2"><div><span class="font-bold text-espresso">${o.id}</span> • ${o.customer} (${o.phone})</div><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${o.status === 'ACC' ? 'bg-sage/20 text-sage' : 'bg-amber-100 text-amber-800'}">${o.status}</span></div>
-          <p class="text-espresso/70">${o.address} (${o.distanceKm} km) • ${o.courier}</p>
-          <ul class="list-disc pl-4 text-espresso/80">${o.items.map(it => `<li>${it.name} (${it.size}) ${it.flavor ? '- ' + it.flavor : ''} ${it.filling ? '[Filling: ' + it.filling + ']' : ''} x${it.qty}</li>`).join('')}</ul>
-          <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-espresso/10">
-            <span class="font-bold text-sm">Total: ${fmtRp(o.grandTotal)}</span>
-            <div class="flex gap-2">
-              ${o.proof ? `<button onclick="window.open('${o.proof}','_blank')" class="bg-sand px-3 py-1.5 rounded-full font-semibold">Lihat Bukti</button>` : ''}
-              ${o.status !== 'ACC' ? `<button onclick="accOrder(${i})" class="bg-espresso text-cream px-3 py-1.5 rounded-full font-bold">ACC &amp; WA</button>` : ''}
-              <button onclick="state.orders.splice(${i},1);saveState();renderAdminOrders();renderAnalytics()" class="text-red-700 font-semibold px-2">Hapus</button>
-            </div>
-          </div>
-        </div>`).join('') || '<p class="text-xs text-espresso/60 bg-white p-6 rounded-2xl text-center">Belum ada pesanan.</p>';
-    }
-    function accOrder(idx) {
-      const o = state.orders[idx];
-      const est = prompt('Estimasi siap/kirim:', '45 menit');
-      if (est === null) return;
-      o.status = 'ACC'; o.estimate = est; saveState(); renderAdminOrders(); renderAnalytics();
-      const phone = o.phone.replace(/^0/, '62').replace(/\D/g, '');
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Halo kak *${o.customer}*, pesanan *${o.id}* sudah *ACC*. Estimasi: *${est}*.`)}`, '_blank');
-    }
-
-    function renderAdminProducts() {
-      const kb = Math.round((JSON.stringify(localStorage).length * 2) / 1024);
-      document.getElementById('storage-usage').textContent = `Memori lokal: ~${kb} KB`;
-      document.getElementById('admin-products-list').innerHTML = state.products.map(p => `
-        <div class="bg-white rounded-2xl overflow-hidden border ${p.soldOut ? 'border-stone-400' : 'border-espresso/10'} shadow-sm flex flex-col">
-          <div class="aspect-[4/3] bg-sand relative">
-            ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-espresso/30 text-xs">Belum Ada Foto</div>`}
-            ${p.soldOut ? `<span class="absolute top-2 right-2 bg-stone-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Sold Out</span>` : (p.isBestSeller ? `<span class="absolute top-2 right-2 bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>` : '')}
-          </div>
-          <div class="p-3 flex-1 flex flex-col justify-between text-xs">
-            <div>
-              <h4 class="font-bold text-sm text-espresso">${p.name}</h4>
-              <p class="text-[11px] text-espresso/60">${p.flavorRequired === false ? 'Varian Opsional' : 'Varian Wajib'} • ${(p.sizes || []).length} ukuran</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-2 border-t border-espresso/10">
-              <button onclick="toggleSoldOut('${p.id}')" class="px-3 py-1.5 rounded-full font-bold ${p.soldOut ? 'bg-sage text-white' : 'bg-stone-800 text-white'}">${p.soldOut ? 'Set Tersedia' : 'Sold Out'}</button>
-              <button onclick="openProductEditor('${p.id}')" class="flex-1 bg-sand py-1.5 rounded-full font-bold">Edit</button>
-              <button onclick="deleteProduct('${p.id}')" class="px-2 text-red-700 font-bold">Hapus</button>
-            </div>
-          </div>
-        </div>`).join('');
-    }
-    function toggleSoldOut(id) {
-      const p = state.products.find(x => x.id === id); if (!p) return;
-      p.soldOut = !p.soldOut; saveState(); renderAdminProducts();
-    }
-    function deleteProduct(id) {
-      if (!confirm('Hapus produk ini?')) return;
-      state.products = state.products.filter(p => p.id !== id); saveState(); renderAdminProducts();
-    }
-
-    function formatPriceMapInput(obj) {
-      const m = obj?.extraBySize || {};
-      const entries = Object.entries(m);
-      if (entries.length === 0) return String(obj?.extra || 0);
-      return entries.map(([k, v]) => k === '*' ? String(v) : `${k}=${v}`).join(',');
-    }
-    function parsePriceMapInput(raw) {
-      const txt = (raw || '').trim();
-      const extraBySize = {};
-      if (!txt) return extraBySize;
-      if (!txt.includes('=') && !txt.includes(',')) {
-        const n = Number(txt.replace(/\D/g, ''));
-        if (n) extraBySize['*'] = n;
-        return extraBySize;
-      }
-      txt.split(',').forEach(part => {
-        const [k, v] = part.split('=');
-        const key = (k || '').trim();
-        const val = Number((v || '').replace(/\D/g, '')) || 0;
-        if (key) extraBySize[key] = val;
-      });
-      return extraBySize;
-    }
-
+    async function accOrder(i) { state.orders[i].status = 'ACC'; await pushCloudState(); renderAdminAll(); }
+    async function toggleSoldOut(id) { const p = state.products.find(x => x.id === id); if (p) { p.soldOut = !p.soldOut; await pushCloudState(); renderAdminAll(); } }
     function openProductEditor(id = '') {
-      const p = state.products.find(x => x.id === id) || { id: '', name: '', category: 'Dessert', desc: '', photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, maxFlavors: 1, sizes: [{ label: 'Regular', price: 20000, maxFlavors: '' }], flavors: [] };
-      document.getElementById('pe-heading').textContent = id ? 'Edit Produk' : 'Tambah Produk';
-      document.getElementById('pe-id').value = p.id;
-      document.getElementById('pe-name').value = p.name;
-      document.getElementById('pe-category').value = p.category || '';
-      document.getElementById('pe-desc').value = p.desc || '';
-      document.getElementById('pe-bestseller').checked = !!p.isBestSeller;
-      document.getElementById('pe-soldout').checked = !!p.soldOut;
-      document.getElementById('pe-flavor-required').checked = p.flavorRequired !== false;
-      document.getElementById('pe-max-flavors').value = typeof p.maxFlavors === 'number' ? p.maxFlavors : 1;
-      document.getElementById('pe-photo-url').value = p.photo && p.photo.startsWith('http') ? p.photo : '';
-      currentPePhoto = p.photo || '';
-      updatePePhotoPreview();
-      document.getElementById('pe-sizes-list').innerHTML = '';
-      (p.sizes || []).forEach(s => addPeSizeRow(s.label, s.price, s.maxFlavors ?? ''));
-      document.getElementById('pe-flavors-list').innerHTML = '';
-      (p.flavors || []).forEach(f => addPeFlavorRow(f.label, formatPriceMapInput(f), f.fillings || []));
+      const p = state.products.find(x => x.id === id) || { id: '', name: '', category: 'Dessert', desc: '', photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, sizes: [{ label: 'Regular', price: 20000, maxFlavors: 1 }], flavors: [] };
+      document.getElementById('pe-id').value = p.id; document.getElementById('pe-name').value = p.name; document.getElementById('pe-category').value = p.category; document.getElementById('pe-desc').value = p.desc;
+      document.getElementById('pe-bestseller').checked = !!p.isBestSeller; document.getElementById('pe-soldout').checked = !!p.soldOut; document.getElementById('pe-flavor-required').checked = p.flavorRequired !== false;
+      document.getElementById('pe-photo-url').value = p.photo || '';
+      document.getElementById('pe-sizes-list').innerHTML = (p.sizes || []).map(s => `<div class="flex gap-1 pe-sz"><input value="${s.label}" class="flex-1 border rounded px-2 py-1" /><input type="number" value="${s.price}" class="w-20 border rounded px-2 py-1" /><input type="number" value="${s.maxFlavors ?? 1}" class="w-14 border rounded px-2 py-1" /></div>`).join('');
+      document.getElementById('pe-flavors-list').innerHTML = (p.flavors || []).map(f => `<div class="border p-2 rounded space-y-1 pe-fl"><input value="${f.label}" class="w-full border rounded px-2 py-1" /><input value="${Object.entries(f.fillings?.[0]?.extraBySize || {}).map(([k,v]) => k+'='+v).join(',')}" placeholder="Filling harga per ukuran: Mini Box=3000,Box=8500" class="w-full border rounded px-2 py-1 text-[10px]" /></div>`).join('');
       document.getElementById('product-editor-modal').classList.remove('hidden');
     }
+    function addPeSizeRow() { document.getElementById('pe-sizes-list').insertAdjacentHTML('beforeend', `<div class="flex gap-1 pe-sz"><input placeholder="Ukuran" class="flex-1 border rounded px-2 py-1" /><input type="number" placeholder="Harga" class="w-20 border rounded px-2 py-1" /><input type="number" value="1" class="w-14 border rounded px-2 py-1" /></div>`); }
+    function addPeFlavorRow() { document.getElementById('pe-flavors-list').insertAdjacentHTML('beforeend', `<div class="border p-2 rounded space-y-1 pe-fl"><input placeholder="Varian" class="w-full border rounded px-2 py-1" /><input placeholder="Mini Box=3000,Box=8500" class="w-full border rounded px-2 py-1 text-[10px]" /></div>`); }
     function closeProductEditor() { document.getElementById('product-editor-modal').classList.add('hidden'); }
-    function addPeSizeRow(label = '', price = 0, maxFlavors = '') {
-      const div = document.createElement('div');
-      div.className = 'flex gap-1.5 items-center pe-size-row';
-      div.innerHTML = `<input type="text" placeholder="Ukuran (mis: Mini Box [7 pcs])" value="${label}" class="flex-1 rounded-xl border border-espresso/20 px-2 py-1.5" />
-        <input type="number" placeholder="Harga" value="${price}" class="w-20 rounded-xl border border-espresso/20 px-2 py-1.5" />
-        <input type="number" min="0" placeholder="Maks" value="${maxFlavors}" class="w-14 text-center rounded-xl border border-espresso/20 px-1.5 py-1.5" />
-        <button type="button" onclick="this.parentElement.remove()" class="text-red-700 font-bold px-1">✕</button>`;
-      document.getElementById('pe-sizes-list').appendChild(div);
-    }
-    function addPeFlavorRow(label = '', priceMapStr = '0', fillings = []) {
-      const fillStr = (fillings || []).map(fl => `${fl.label}:${formatPriceMapInput(fl)}`).join(' | ');
-      const div = document.createElement('div');
-      div.className = 'bg-sand/40 p-2 rounded-xl border border-espresso/10 space-y-1.5 pe-flavor-row';
-      div.innerHTML = `<div class="flex gap-1.5 items-center">
-        <input type="text" placeholder="Varian (mis: Matcha Flow)" value="${label}" class="flex-1 rounded-xl border border-espresso/20 bg-white px-2.5 py-1.5 pe-fl-label" />
-        <input type="text" placeholder="Harga/ukuran (Mini Box=0,Box=5000)" value="${priceMapStr}" class="w-36 rounded-xl border border-espresso/20 bg-white px-2 py-1.5 text-[10px] pe-fl-extra" />
-        <button type="button" onclick="this.closest('.pe-flavor-row').remove()" class="text-red-700 font-bold px-1">✕</button>
-      </div>
-      <input type="text" placeholder="Filling: Mozza:Mini Box [7 pcs]=3000,Box [20 pcs]=8500 | Choco:3000" value="${fillStr}" class="w-full rounded-xl border border-espresso/15 bg-white px-2.5 py-1 text-[10px] pe-fl-fillings" />`;
-      document.getElementById('pe-flavors-list').appendChild(div);
-    }
-    function handleProductPhotoUpload(e) { const f = e.target.files[0]; if (!f) return; compressImage(f, 640, 0.78, (d) => { currentPePhoto = d; updatePePhotoPreview(); }); }
-    function previewPhotoUrl(url) { currentPePhoto = url.trim(); updatePePhotoPreview(); }
-    function removeProductPhoto() { currentPePhoto = ''; document.getElementById('pe-photo-url').value = ''; updatePePhotoPreview(); }
-    function updatePePhotoPreview() {
-      const img = document.getElementById('pe-photo-preview'), rm = document.getElementById('pe-photo-remove');
-      if (currentPePhoto) { img.src = currentPePhoto; img.classList.remove('hidden'); rm.classList.remove('hidden'); }
-      else { img.classList.add('hidden'); rm.classList.add('hidden'); }
-    }
-    function saveProductFromEditor() {
-      const id = document.getElementById('pe-id').value || 'p' + Date.now();
-      const name = document.getElementById('pe-name').value.trim();
-      if (!name) return alert('Nama produk wajib diisi.');
-      const sizes = [...document.querySelectorAll('.pe-size-row')].map(r => {
-        const inputs = r.querySelectorAll('input');
-        const maxVal = inputs[2].value.trim() === '' ? '' : Math.max(0, parseInt(inputs[2].value, 10) || 0);
-        return { label: inputs[0].value.trim(), price: Number(inputs[1].value) || 0, maxFlavors: maxVal };
-      }).filter(s => s.label);
-      const flavors = [...document.querySelectorAll('.pe-flavor-row')].map(r => {
-        const label = r.querySelector('.pe-fl-label').value.trim();
-        const extraBySize = parsePriceMapInput(r.querySelector('.pe-fl-extra').value);
-        const rawFill = r.querySelector('.pe-fl-fillings').value.trim();
-        const fillings = rawFill ? rawFill.split('|').map(part => {
-          const colonIdx = part.indexOf(':');
-          if (colonIdx === -1) return { label: part.trim(), extraBySize: {} };
-          const flName = part.slice(0, colonIdx).trim();
-          const flPriceMap = parsePriceMapInput(part.slice(colonIdx + 1));
-          return { label: flName, extraBySize: flPriceMap };
-        }).filter(x => x.label) : [];
-        return { label, extraBySize, fillings };
+    async function saveProductFromEditor() {
+      const id = document.getElementById('pe-id').value || 'p' + Date.now(), name = document.getElementById('pe-name').value.trim(); if (!name) return;
+      const sizes = [...document.querySelectorAll('.pe-sz')].map(r => { const i = r.querySelectorAll('input'); return { label: i[0].value.trim(), price: Number(i[1].value) || 0, maxFlavors: Number(i[2].value) || 0 }; }).filter(s => s.label);
+      const flavors = [...document.querySelectorAll('.pe-fl')].map(r => {
+        const i = r.querySelectorAll('input'), extraBySize = {};
+        (i[1]?.value || '').split(',').forEach(p => { const [k, v] = p.split('='); if (k?.trim()) extraBySize[k.trim()] = Number(v) || 0; });
+        return { label: i[0].value.trim(), extraBySize, fillings: Object.keys(extraBySize).length ? [{ label: 'Filling', extraBySize }] : [] };
       }).filter(f => f.label);
-      const obj = {
-        id, name,
-        category: document.getElementById('pe-category').value.trim() || 'Menu',
-        desc: document.getElementById('pe-desc').value.trim(),
-        isBestSeller: document.getElementById('pe-bestseller').checked,
-        soldOut: document.getElementById('pe-soldout').checked,
-        flavorRequired: document.getElementById('pe-flavor-required').checked,
-        maxFlavors: Math.max(0, parseInt(document.getElementById('pe-max-flavors').value, 10) || 0),
-        photo: currentPePhoto, sizes, flavors,
-      };
-      const idx = state.products.findIndex(x => x.id === id);
-      if (idx >= 0) state.products[idx] = obj; else state.products.push(obj);
-      saveState(); closeProductEditor(); renderAdminProducts();
+      const obj = { id, name, category: document.getElementById('pe-category').value.trim() || 'Menu', desc: document.getElementById('pe-desc').value.trim(), photo: document.getElementById('pe-photo-url').value.trim(), isBestSeller: document.getElementById('pe-bestseller').checked, soldOut: document.getElementById('pe-soldout').checked, flavorRequired: document.getElementById('pe-flavor-required').checked, maxFlavors: 1, sizes, flavors };
+      const idx = state.products.findIndex(x => x.id === id); if (idx >= 0) state.products[idx] = obj; else state.products.push(obj);
+      await pushCloudState(); closeProductEditor(); renderAdminAll();
+    }
+    async function saveSettings() {
+      state.settings = { ...state.settings, name: document.getElementById('set-name').value.trim() || 'CRAVEORY', wa: document.getElementById('set-wa').value.trim(), maxCodKm: Number(document.getElementById('set-max-cod').value) || 7, ongkirPerKm: Number(document.getElementById('set-ongkir-km').value) || 2000, dpPct: Number(document.getElementById('set-dp-pct').value) || 50, pin: document.getElementById('set-pin').value.trim() || '1234', qrisPayload: document.getElementById('set-qris').value.trim() || DEFAULT_QRIS };
+      await pushCloudState(); alert('Tersimpan & tersinkron!');
     }
 
-    function loadSettingsForm() {
-      const s = state.settings;
-      document.getElementById('set-name').value = s.name; document.getElementById('set-wa').value = s.wa;
-      document.getElementById('set-lat').value = s.lat; document.getElementById('set-lng').value = s.lng;
-      document.getElementById('set-max-cod').value = s.maxCodKm; document.getElementById('set-ongkir-km').value = s.ongkirPerKm;
-      document.getElementById('set-dp-pct').value = s.dpPct; document.getElementById('set-pin').value = s.pin;
-      document.getElementById('set-qris').value = s.qrisPayload || DEFAULT_STATIC_QRIS;
-    }
-    function saveSettings() {
-      state.settings = {
-        name: document.getElementById('set-name').value.trim() || 'CRAVEORY',
-        wa: document.getElementById('set-wa').value.trim(),
-        lat: Number(document.getElementById('set-lat').value) || -6.402484,
-        lng: Number(document.getElementById('set-lng').value) || 106.794241,
-        maxCodKm: Number(document.getElementById('set-max-cod').value) || 7,
-        ongkirPerKm: Number(document.getElementById('set-ongkir-km').value) || 2000,
-        dpPct: Number(document.getElementById('set-dp-pct').value) || 50,
-        pin: document.getElementById('set-pin').value.trim() || '1234',
-        qrisPayload: document.getElementById('set-qris').value.trim() || DEFAULT_STATIC_QRIS,
-      };
-      saveState(); alert('Pengaturan tersimpan!');
-    }
-
-    handleRoute();
+    (async () => { await pullCloudState(); handleRoute(); setInterval(() => { if (isCloudEnabled() && window.location.hash !== '#admin') pullCloudState().then(renderCustomerAll); }, 8000); })();
   </script>
 </body>
 </html>
