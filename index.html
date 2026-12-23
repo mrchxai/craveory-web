@@ -106,7 +106,10 @@
       </div>
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
         <div>
-          <h3 id="pm-title" class="font-serif-title text-xl font-bold text-espresso"></h3>
+          <div class="flex items-center gap-2">
+            <h3 id="pm-title" class="font-serif-title text-xl font-bold text-espresso"></h3>
+            <span id="pm-bestseller-badge" class="hidden bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>
+          </div>
           <p id="pm-desc" class="text-xs text-espresso/70 mt-1"></p>
         </div>
         <!-- Step 1: Size -->
@@ -114,9 +117,12 @@
           <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-2">1. Pilih Ukuran / Paket *</label>
           <div id="pm-sizes" class="grid grid-cols-2 gap-2"></div>
         </div>
-        <!-- Step 2: Flavor -->
+        <!-- Step 2: Flavor / Topping (Multi-select) -->
         <div id="pm-flavor-section">
-          <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80 mb-2">2. Pilih Rasa / Varian *</label>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso/80">2. Pilih Rasa / Topping</label>
+            <span id="pm-flavor-limit-label" class="text-[10px] font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full"></span>
+          </div>
           <div id="pm-flavors" class="flex flex-wrap gap-2"></div>
         </div>
         <!-- Notes -->
@@ -323,7 +329,7 @@
       <section id="tab-products" class="admin-tab hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-bold text-base text-espresso">Kelola Menu, Foto, Ukuran &amp; Rasa</h3>
+            <h3 class="font-bold text-base text-espresso">Kelola Menu, Foto, Ukuran &amp; Mix Rasa</h3>
             <p id="storage-usage" class="text-[11px] text-espresso/60">Kapasitas memori lokal: -</p>
           </div>
           <button onclick="openProductEditor()" class="bg-espresso text-cream px-4 py-2 rounded-full text-xs font-bold shadow">+ Tambah Produk</button>
@@ -369,6 +375,11 @@
           <div><label class="font-semibold block mb-1">Kategori</label><input id="pe-category" type="text" placeholder="Dessert, Savory, Drink" class="w-full rounded-xl border border-espresso/20 px-3 py-2" /></div>
         </div>
         <div><label class="font-semibold block mb-1">Deskripsi</label><textarea id="pe-desc" rows="2" class="w-full rounded-xl border border-espresso/20 px-3 py-2"></textarea></div>
+        <!-- Pin Best Seller -->
+        <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-2.5 rounded-xl cursor-pointer">
+          <input id="pe-bestseller" type="checkbox" class="w-4 h-4 accent-amber-500" />
+          <span class="font-bold text-espresso">⭐ Pin sebagai Menu Best Seller (tampil paling atas)</span>
+        </label>
         <!-- Photo Upload -->
         <div class="bg-sand/60 p-3 rounded-2xl space-y-2">
           <label class="font-bold text-espresso block">Foto Produk (Otomatis Kompres)</label>
@@ -387,15 +398,20 @@
           </div>
           <div id="pe-sizes-list" class="space-y-2"></div>
         </div>
-        <!-- Flavors -->
+        <!-- Flavors + Max Select -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="font-bold text-espresso">2. Pilihan Rasa / Varian (+Harga Opsional)</label>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="font-bold text-espresso">2. Pilihan Rasa / Topping (+Harga Opsional)</label>
             <button type="button" onclick="addPeFlavorRow()" class="text-terracotta font-bold">+ Tambah Rasa</button>
+          </div>
+          <div class="bg-sand/60 p-2.5 rounded-xl flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold">Maks. rasa/topping yang boleh dipilih (0 = bebas semua):</span>
+            <input id="pe-max-flavors" type="number" min="0" value="1" class="w-16 text-center rounded-lg border border-espresso/20 bg-white px-2 py-1 font-bold" />
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="quickAddFlavor('Original')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Original</button>
             <button type="button" onclick="quickAddFlavor('Cokelat')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Cokelat</button>
+            <button type="button" onclick="quickAddFlavor('Tiramisu')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Tiramisu</button>
             <button type="button" onclick="quickAddFlavor('Strawberry')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Strawberry</button>
             <button type="button" onclick="quickAddFlavor('Taro')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Taro</button>
             <button type="button" onclick="quickAddFlavor('Matcha')" class="bg-sand px-2 py-0.5 rounded-full text-[10px]">+ Matcha</button>
@@ -430,36 +446,36 @@
       products: [
         {
           id: 'p1', name: 'Milky Mochi Bites', category: 'Dessert',
-          desc: 'Mochi susu lembut dengan isian lumer.',
-          photo: '',
+          desc: 'Mochi susu lembut dengan isian lumer. Bisa mix rasa!',
+          photo: '', isBestSeller: true, maxFlavors: 2,
           sizes: [{ label: 'Isi 4', price: 18000 }, { label: 'Isi 6', price: 25000 }],
-          flavors: [{ label: 'Oreo', extra: 0 }, { label: 'Lotus Biscoff', extra: 3000 }, { label: 'Cokelat', extra: 0 }],
+          flavors: [{ label: 'Oreo', extra: 0 }, { label: 'Lotus Biscoff', extra: 3000 }, { label: 'Cokelat', extra: 0 }, { label: 'Tiramisu', extra: 2000 }],
         },
         {
           id: 'p2', name: 'Ferdgie Brownies', category: 'Dessert',
           desc: 'Brownies fudgy dengan shiny crust renyah di atas.',
-          photo: '',
+          photo: '', isBestSeller: true, maxFlavors: 2,
           sizes: [{ label: 'Box Kecil', price: 35000 }, { label: 'Box Besar', price: 65000 }],
           flavors: [{ label: 'Original', extra: 0 }, { label: 'Almond', extra: 5000 }, { label: 'Cheese', extra: 5000 }],
         },
         {
           id: 'p3', name: "Thickie's Soft Cookies", category: 'Dessert',
           desc: 'Soft cookies tebal, wangi butter, lumer di tengah.',
-          photo: '',
+          photo: '', isBestSeller: false, maxFlavors: 1,
           sizes: [{ label: 'Satuan', price: 15000 }, { label: 'Box Isi 4', price: 55000 }],
           flavors: [{ label: 'Choco Chip', extra: 0 }, { label: 'Matcha', extra: 2000 }, { label: 'Strawberry', extra: 2000 }],
         },
         {
           id: 'p4', name: 'Chicky Nori Roll', category: 'Savory',
           desc: 'Ayam gurih gulung nori renyah, cocok buat ngemil.',
-          photo: '',
+          photo: '', isBestSeller: false, maxFlavors: 1,
           sizes: [{ label: 'Isi 5', price: 20000 }, { label: 'Isi 10', price: 38000 }],
           flavors: [{ label: 'Original', extra: 0 }, { label: 'Spicy', extra: 2000 }],
         },
         {
           id: 'p5', name: 'Creamy Matcha', category: 'Drink',
           desc: 'Matcha creamy segar tanpa pahit berlebih.',
-          photo: '',
+          photo: '', isBestSeller: false, maxFlavors: 1,
           sizes: [{ label: 'Cup 250ml', price: 18000 }, { label: 'Botol 500ml', price: 32000 }],
           flavors: [{ label: 'Normal Sugar', extra: 0 }, { label: 'Less Sugar', extra: 0 }],
         },
@@ -471,7 +487,7 @@
     let state = loadState();
     let cart = [];
     let activeCategory = 'Semua';
-    let currentPmProduct = null, pmSizeIdx = 0, pmFlavorIdx = 0, pmQty = 1;
+    let currentPmProduct = null, pmSizeIdx = 0, pmFlavorIdxs = [], pmQty = 1;
     let map = null, userMarker = null, storeMarker = null;
     let currentDistanceKm = null, currentProofBase64 = '', currentPePhoto = '';
     let bestSellerChart = null, paymentChart = null;
@@ -516,19 +532,25 @@
       document.getElementById('category-tabs').innerHTML = cats.map(c =>
         `<button onclick="activeCategory='${c}';renderCustomerAll()" class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${activeCategory === c ? 'bg-espresso text-cream' : 'bg-white text-espresso/80 border border-espresso/15'}">${c}</button>`
       ).join('');
-      const list = activeCategory === 'Semua' ? state.products : state.products.filter(p => (p.category || 'Lainnya') === activeCategory);
-      document.getElementById('product-grid').innerHTML = list.map(p => {
+      const filtered = activeCategory === 'Semua' ? [...state.products] : state.products.filter(p => (p.category || 'Lainnya') === activeCategory);
+      // Sort Best Seller pinned items to the top
+      filtered.sort((a, b) => (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+
+      document.getElementById('product-grid').innerHTML = filtered.map(p => {
         const minPrice = Math.min(...(p.sizes || [{ price: 0 }]).map(s => s.price));
+        const maxFl = typeof p.maxFlavors === 'number' ? p.maxFlavors : 1;
         return `
-          <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
+          <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl overflow-hidden border ${p.isBestSeller ? 'border-amber-400 ring-1 ring-amber-200' : 'border-espresso/10'} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
             <div class="aspect-[4/3] bg-sand relative overflow-hidden">
               ${p.photo ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-espresso/30 text-xs font-medium">${p.name}</div>`}
               <span class="absolute top-2 left-2 bg-cream/90 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">${p.category || 'Menu'}</span>
+              ${p.isBestSeller ? `<span class="absolute top-2 right-2 bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">⭐ Best Seller</span>` : ''}
             </div>
             <div class="p-3 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="font-bold text-sm text-espresso leading-snug line-clamp-1">${p.name}</h3>
                 <p class="text-[11px] text-espresso/60 line-clamp-2 mt-0.5">${p.desc || ''}</p>
+                ${(p.flavors || []).length > 0 && (maxFl === 0 || maxFl > 1) ? `<p class="text-[10px] text-terracotta font-semibold mt-1">Bisa mix ${maxFl === 0 ? 'semua' : 'maks ' + maxFl} rasa/topping</p>` : ''}
               </div>
               <div class="flex items-center justify-between mt-3 pt-2 border-t border-espresso/5">
                 <span class="text-xs font-bold text-terracotta">Mulai ${fmtRp(minPrice)}</span>
@@ -544,8 +566,11 @@
     function openProductModal(id) {
       currentPmProduct = state.products.find(p => p.id === id);
       if (!currentPmProduct) return;
-      pmSizeIdx = 0; pmFlavorIdx = 0; pmQty = 1;
+      pmSizeIdx = 0;
+      pmFlavorIdxs = (currentPmProduct.flavors || []).length > 0 ? [0] : [];
+      pmQty = 1;
       document.getElementById('pm-title').textContent = currentPmProduct.name;
+      document.getElementById('pm-bestseller-badge').classList.toggle('hidden', !currentPmProduct.isBestSeller);
       document.getElementById('pm-desc').textContent = currentPmProduct.desc || '';
       document.getElementById('pm-note').value = '';
       const img = document.getElementById('pm-img'), ph = document.getElementById('pm-img-placeholder');
@@ -555,6 +580,24 @@
       document.getElementById('product-modal').classList.remove('hidden');
     }
     function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+    function togglePmFlavor(idx) {
+      const maxFl = typeof currentPmProduct.maxFlavors === 'number' ? currentPmProduct.maxFlavors : 1;
+      if (maxFl === 1) {
+        pmFlavorIdxs = [idx];
+      } else {
+        const pos = pmFlavorIdxs.indexOf(idx);
+        if (pos >= 0) {
+          pmFlavorIdxs.splice(pos, 1);
+        } else {
+          if (maxFl > 0 && pmFlavorIdxs.length >= maxFl) {
+            alert(`Maksimal bisa pilih ${maxFl} rasa/topping untuk menu ini.`);
+            return;
+          }
+          pmFlavorIdxs.push(idx);
+        }
+      }
+      renderPmOptions();
+    }
     function renderPmOptions() {
       const sizes = currentPmProduct.sizes || [];
       document.getElementById('pm-sizes').innerHTML = sizes.map((s, i) =>
@@ -564,30 +607,37 @@
       ).join('');
       const flavors = currentPmProduct.flavors || [];
       const flSec = document.getElementById('pm-flavor-section');
+      const maxFl = typeof currentPmProduct.maxFlavors === 'number' ? currentPmProduct.maxFlavors : 1;
       if (flavors.length === 0) { flSec.classList.add('hidden'); }
       else {
         flSec.classList.remove('hidden');
-        document.getElementById('pm-flavors').innerHTML = flavors.map((f, i) =>
-          `<button onclick="pmFlavorIdx=${i};renderPmOptions()" class="px-3 py-1.5 rounded-full border text-xs transition ${pmFlavorIdx === i ? 'border-espresso bg-espresso text-cream font-bold' : 'border-espresso/20 bg-white'}">
-            ${f.label}${f.extra > 0 ? ` (+${fmtRp(f.extra)})` : ''}
-          </button>`
-        ).join('');
+        document.getElementById('pm-flavor-limit-label').textContent = maxFl === 0 ? 'Bebas pilih semua' : (maxFl === 1 ? 'Pilih 1' : `Pilih maks. ${maxFl} (${pmFlavorIdxs.length}/${maxFl})`);
+        document.getElementById('pm-flavors').innerHTML = flavors.map((f, i) => {
+          const selected = pmFlavorIdxs.includes(i);
+          return `<button onclick="togglePmFlavor(${i})" class="px-3 py-1.5 rounded-full border text-xs transition ${selected ? 'border-espresso bg-espresso text-cream font-bold' : 'border-espresso/20 bg-white'}">
+            ${selected ? '✓ ' : ''}${f.label}${f.extra > 0 ? ` (+${fmtRp(f.extra)})` : ''}
+          </button>`;
+        }).join('');
       }
       document.getElementById('pm-qty').textContent = pmQty;
-      const base = (sizes[pmSizeIdx]?.price || 0) + (flavors[pmFlavorIdx]?.extra || 0);
+      const flavorExtraSum = pmFlavorIdxs.reduce((sum, idx) => sum + (flavors[idx]?.extra || 0), 0);
+      const base = (sizes[pmSizeIdx]?.price || 0) + flavorExtraSum;
       document.getElementById('pm-total').textContent = fmtRp(base * pmQty);
     }
     function changePmQty(d) { pmQty = Math.max(1, pmQty + d); renderPmOptions(); }
     function confirmAddToCart() {
       const size = currentPmProduct.sizes[pmSizeIdx];
-      const flavor = (currentPmProduct.flavors || [])[pmFlavorIdx] || null;
-      const unitPrice = (size?.price || 0) + (flavor?.extra || 0);
+      const flavors = currentPmProduct.flavors || [];
+      const chosenFlavors = pmFlavorIdxs.map(idx => flavors[idx]).filter(Boolean);
+      const flavorLabel = chosenFlavors.map(f => f.label).join(' + ');
+      const flavorExtra = chosenFlavors.reduce((sum, f) => sum + (f.extra || 0), 0);
+      const unitPrice = (size?.price || 0) + flavorExtra;
       cart.push({
         id: Date.now() + Math.random(),
         productId: currentPmProduct.id,
         name: currentPmProduct.name,
         size: size?.label || 'Standard',
-        flavor: flavor?.label || '',
+        flavor: flavorLabel,
         note: document.getElementById('pm-note').value.trim(),
         qty: pmQty,
         unitPrice,
@@ -620,7 +670,7 @@
         <div class="bg-white p-3 rounded-2xl border border-espresso/10 flex justify-between gap-2">
           <div>
             <p class="font-bold text-espresso">${it.name} (${it.size})</p>
-            ${it.flavor ? `<p class="text-[11px] text-espresso/70">Rasa: ${it.flavor}</p>` : ''}
+            ${it.flavor ? `<p class="text-[11px] text-espresso/70">Rasa/Topping: ${it.flavor}</p>` : ''}
             ${it.note ? `<p class="text-[10px] italic text-espresso/60">Catatan: ${it.note}</p>` : ''}
             <p class="text-terracotta font-bold mt-1">${fmtRp(it.unitPrice)} x ${it.qty} = ${fmtRp(it.unitPrice * it.qty)}</p>
           </div>
@@ -744,7 +794,7 @@
       saveState();
 
       const itemLines = order.items.map(it =>
-        `- ${it.name} (${it.size})${it.flavor ? ' Rasa: ' + it.flavor : ''} x${it.qty} = ${fmtRp(it.unitPrice * it.qty)}${it.note ? ' [' + it.note + ']' : ''}`
+        `- ${it.name} (${it.size})${it.flavor ? ' Rasa/Topping: ' + it.flavor : ''} x${it.qty} = ${fmtRp(it.unitPrice * it.qty)}${it.note ? ' [' + it.note + ']' : ''}`
       ).join('\n');
       const msg = `Halo *${state.settings.name}*! Saya mau pesan:\n\nID: *${order.id}*\nNama: ${name}\nAlamat: ${address} (${currentDistanceKm} km)\nPengiriman: ${courier}\nPembayaran: ${payment === 'COD_DP' ? 'COD (DP ' + fmtRp(payNow) + ')' : 'Transfer Full'}\n\n*Pesanan:*\n${itemLines}\n\nSubtotal: ${fmtRp(subtotal)}\nOngkir Toko: ${fmtRp(ongkir)}\n*Total: ${fmtRp(grandTotal)}*\n\nMohon dicek ya kak, terima kasih!`;
       window.open(`https://wa.me/${state.settings.wa}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -802,7 +852,6 @@
           </div>
         </div>`).join('') || '<p class="text-espresso/50 py-2">Belum ada pengeluaran manual.</p>';
 
-      // Charts
       const counts = {};
       acc.forEach(o => o.items.forEach(it => { counts[it.name] = (counts[it.name] || 0) + it.qty; }));
       const labels = Object.keys(counts), vals = Object.values(counts);
@@ -868,22 +917,26 @@
     function renderAdminProducts() {
       const kb = Math.round((JSON.stringify(localStorage).length * 2) / 1024);
       document.getElementById('storage-usage').textContent = `Perkiraan memori lokal terpakai: ~${kb} KB`;
-      document.getElementById('admin-products-list').innerHTML = state.products.map(p => `
-        <div class="bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm flex flex-col">
-          <div class="aspect-[4/3] bg-sand">
+      document.getElementById('admin-products-list').innerHTML = state.products.map(p => {
+        const maxFl = typeof p.maxFlavors === 'number' ? p.maxFlavors : 1;
+        return `
+        <div class="bg-white rounded-2xl overflow-hidden border ${p.isBestSeller ? 'border-amber-400' : 'border-espresso/10'} shadow-sm flex flex-col">
+          <div class="aspect-[4/3] bg-sand relative">
             ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-espresso/30 text-xs">Belum Ada Foto</div>`}
+            ${p.isBestSeller ? `<span class="absolute top-2 right-2 bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>` : ''}
           </div>
           <div class="p-3 flex-1 flex flex-col justify-between text-xs">
             <div>
               <h4 class="font-bold text-sm text-espresso">${p.name}</h4>
-              <p class="text-[11px] text-espresso/60">${(p.sizes || []).length} ukuran • ${(p.flavors || []).length} rasa</p>
+              <p class="text-[11px] text-espresso/60">${(p.sizes || []).length} ukuran • ${(p.flavors || []).length} rasa (maks pilih: ${maxFl === 0 ? 'semua' : maxFl})</p>
             </div>
             <div class="flex gap-2 mt-3 pt-2 border-t border-espresso/10">
               <button onclick="openProductEditor('${p.id}')" class="flex-1 bg-sand py-1.5 rounded-full font-bold">Edit / Foto</button>
               <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-full text-red-700 font-bold">Hapus</button>
             </div>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
     function deleteProduct(id) {
       if (!confirm('Hapus produk ini?')) return;
@@ -891,12 +944,14 @@
       saveState(); renderAdminProducts();
     }
     function openProductEditor(id = '') {
-      const p = state.products.find(x => x.id === id) || { id: '', name: '', category: 'Dessert', desc: '', photo: '', sizes: [{ label: 'Regular', price: 20000 }], flavors: [] };
+      const p = state.products.find(x => x.id === id) || { id: '', name: '', category: 'Dessert', desc: '', photo: '', isBestSeller: false, maxFlavors: 1, sizes: [{ label: 'Regular', price: 20000 }], flavors: [] };
       document.getElementById('pe-heading').textContent = id ? 'Edit Produk' : 'Tambah Produk';
       document.getElementById('pe-id').value = p.id;
       document.getElementById('pe-name').value = p.name;
       document.getElementById('pe-category').value = p.category || '';
       document.getElementById('pe-desc').value = p.desc || '';
+      document.getElementById('pe-bestseller').checked = !!p.isBestSeller;
+      document.getElementById('pe-max-flavors').value = typeof p.maxFlavors === 'number' ? p.maxFlavors : 1;
       document.getElementById('pe-photo-url').value = p.photo && p.photo.startsWith('http') ? p.photo : '';
       currentPePhoto = p.photo || '';
       updatePePhotoPreview();
@@ -947,10 +1002,13 @@
         const inputs = r.querySelectorAll('input');
         return { label: inputs[0].value.trim(), extra: Number(inputs[1].value) || 0 };
       }).filter(f => f.label);
+      const maxFlavorsVal = Math.max(0, parseInt(document.getElementById('pe-max-flavors').value, 10) || 0);
       const obj = {
         id, name,
         category: document.getElementById('pe-category').value.trim() || 'Menu',
         desc: document.getElementById('pe-desc').value.trim(),
+        isBestSeller: document.getElementById('pe-bestseller').checked,
+        maxFlavors: maxFlavorsVal,
         photo: currentPePhoto, sizes, flavors,
       };
       const idx = state.products.findIndex(x => x.id === id);
