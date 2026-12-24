@@ -3,435 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Craveory — Homemade Desserts & Drinks</title>
+  <title>CRAVEORY — Freshly Baked &amp; Crafted Daily</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0', sand: '#EFE6DA', espresso: '#4A2C2A',
+            cocoa: '#38201E', terracotta: '#C27D56', sage: '#6E7F6B',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --ink: #1f1b18;
-      --muted: #6f655c;
-      --accent: #5c3a21;
-      --accent-soft: #f0e6dc;
-      --danger: #b42318;
-      --danger-bg: #fef3f2;
-      --ok: #067647;
-      --ok-bg: #ecfdf3;
-      --border: #e8e1d9;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
-    .hidden { display: none !important; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
-    .brand small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .sync-pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .sync-pill.live { background: var(--ok-bg); color: var(--ok); }
-    .sync-pill.offline { background: var(--danger-bg); color: var(--danger); }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: #fecdca;
-    }
-    .container { max-width: 960px; margin: 0 auto; padding: 18px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.15s ease;
-    }
-    .card.sold-out { opacity: 0.68; }
-    .card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      background: #efeae4;
-      display: block;
-    }
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(180, 35, 24, 0.92);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .card-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
-    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
-    .card-desc { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.35; flex: 1; }
-    .card-price { font-size: 14px; font-weight: 800; color: var(--accent); margin-top: 6px; }
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .admin-list { display: flex; flex-direction: column; gap: 10px; }
-    .admin-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .admin-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #efeae4;
-      flex-shrink: 0;
-    }
-    .admin-info { flex: 1; min-width: 150px; }
-    .admin-info h4 { margin: 0 0 2px; font-size: 15px; }
-    .admin-info div { font-size: 12px; color: var(--muted); }
-    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 12px;
-    }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; }
-    }
-    .modal {
-      background: var(--card);
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .modal h3 { margin: 0 0 12px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-    }
-    .photo-preview {
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-    }
-    .status-note { font-size: 12px; color: var(--muted); margin-top: 5px; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .muted-bar { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    body { background-color: #FAF6F0; color: #38201E; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
+    #map { height: 240px; width: 100%; border-radius: 0.75rem; z-index: 1; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">
-      Craveory
-      <small>Homemade Desserts &amp; Drinks</small>
-    </div>
-    <div class="header-right">
-      <span id="sync-status" class="sync-pill">• Sync...</span>
-      <button id="toggle-view-btn" class="btn">Admin</button>
-    </div>
-  </header>
+<body class="min-h-screen flex flex-col">
 
-  <main class="container">
-    <!-- HALAMAN PELANGGAN -->
-    <section id="customer-view">
-      <div class="muted-bar" id="last-sync-text">Memuat menu terbaru...</div>
-      <div id="product-grid" class="grid"></div>
+  <!-- ==================== CUSTOMER VIEW ==================== -->
+  <div id="customer-view" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-espresso/10">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-espresso text-cream flex items-center justify-center font-serif-title font-bold text-lg shrink-0">C</div>
+          <div class="min-w-0">
+            <h1 id="store-name-header" class="font-serif-title font-bold text-lg leading-tight text-espresso truncate">CRAVEORY</h1>
+            <p class="text-[11px] text-espresso/70 truncate">craveory.id • Depok <span id="sync-status" class="ml-1 text-sage font-semibold">• Lokal</span></p>
+          </div>
+        </div>
+        <button onclick="openCartModal()" class="relative bg-espresso text-cream px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+          <span>Keranjang</span>
+          <span id="cart-badge" class="bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-4 pt-5 pb-4 w-full">
+      <div class="bg-espresso text-cream rounded-3xl p-6 sm:p-8 shadow-md space-y-3">
+        <div class="inline-flex items-center gap-1.5 bg-terracotta/90 text-white text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-full">
+          <span>✨</span>
+          <span>Freshly Baked &amp; Crafted Daily</span>
+        </div>
+        <h2 class="font-serif-title text-2xl sm:text-4xl font-bold leading-snug">
+          Manisnya Brownies, Lembutnya Mochi &amp; Camilan Favorit.
+        </h2>
+        <div class="text-xs sm:text-sm text-cream/85 space-y-1.5">
+          <p>🛵 COD maks <strong><span id="hero-cod-km">7</span> km</strong></p>
+          <p>💳 DP ringan via QRIS</p>
+          <p>⚡ Kurir instan: <strong>GoSend / Grab / ShopeeFood</strong></p>
+        </div>
+      </div>
     </section>
 
-    <!-- HALAMAN ADMIN -->
-    <section id="admin-view" class="hidden">
-      <div class="section-head">
-        <div>
-          <h2 style="margin:0;">Admin Produk</h2>
-          <div style="font-size:12px;color:var(--muted);">Semua perubahan langsung tersimpan ke Supabase &amp; tampil real-time di pelanggan.</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="refresh-cloud-btn" class="btn">Tarik Ulang</button>
-          <button id="add-product-btn" class="btn btn-primary">+ Produk</button>
-        </div>
-      </div>
-      <div id="admin-list" class="admin-list"></div>
+    <section class="max-w-5xl mx-auto px-4 pb-3 w-full">
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1"></div>
     </section>
-  </main>
 
-  <!-- MODAL EDIT / TAMBAH PRODUK -->
-  <div id="product-modal" class="modal-backdrop hidden">
-    <div class="modal">
-      <h3 id="modal-title">Edit Produk</h3>
-      <input type="hidden" id="pe-id" />
-      <div class="field">
-        <label>Nama Produk</label>
-        <input type="text" id="pe-name" placeholder="Contoh: BunMeUp" />
+    <main class="max-w-5xl mx-auto px-4 pb-16 w-full flex-1">
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5"></div>
+    </main>
+
+    <footer class="border-t border-espresso/10 bg-sand/60 py-5 px-4 text-center text-xs text-espresso/60">
+      <p>&copy; 2026 <span class="font-semibold text-espresso">CRAVEORY</span> (craveory.id) — Homemade Food &amp; Beverage.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== PRODUCT MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div id="pm-scroll" onscroll="handlePmScroll()" class="overflow-y-auto flex-1 relative">
+        <div id="pm-photo-wrap" class="sticky top-0 z-20 bg-sand transition-[height] duration-150 ease-out h-56 sm:h-64 overflow-hidden border-b border-espresso/10">
+          <img id="pm-img" src="" alt="" class="w-full h-full object-cover hidden" />
+          <div id="pm-img-placeholder" class="w-full h-full flex items-center justify-center text-espresso/40 text-sm">Foto Belum Diunggah</div>
+          <button type="button" onclick="closeProductModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cream/90 text-espresso font-bold shadow">✕</button>
+          <div id="pm-mini-bar" class="hidden absolute inset-x-0 bottom-0 bg-cream/95 backdrop-blur px-4 py-2 flex items-center gap-2.5 border-t border-espresso/10">
+            <img id="pm-mini-img" src="" alt="" class="w-8 h-8 rounded-lg object-cover shrink-0 hidden" />
+            <span id="pm-mini-title" class="font-serif-title font-bold text-sm text-espresso truncate"></span>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="pm-title" class="font-serif-title text-xl font-bold text-espresso"></h3>
+              <span id="pm-bestseller-badge" class="hidden bg-amber-400 text-espresso text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>
+              <span id="pm-soldout-badge" class="hidden bg-stone-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Sold Out</span>
+            </div>
+            <p id="pm-desc" class="text-xs text-espresso/70 mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-espresso/80 mb-2">1. Pilih Ukuran / Paket *</label>
+            <div id="pm-sizes" class="grid grid-cols-2 gap-2"></div>
+          </div>
+          <div id="pm-flavor-section">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label class="block text-xs font-bold uppercase text-espresso/80">2. Pilih Rasa / Varian</label>
+              <span id="pm-flavor-limit-label" class="text-[10px] font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full"></span>
+            </div>
+            <div id="pm-flavors" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="pm-filling-section" class="hidden bg-sand/70 p-3 rounded-2xl border border-espresso/10">
+            <label class="block text-xs font-bold uppercase text-espresso/80 mb-2">3. Pilih Filling / Topping Dalam</label>
+            <div id="pm-fillings" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Catatan (Opsional)</label>
+            <input id="pm-note" type="text" placeholder="Contoh: Kurang manis..." class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2 text-xs" />
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label>Kategori</label>
-        <input type="text" id="pe-category" placeholder="Bakery / Dessert / Drink" />
+      <div class="p-4 border-t border-espresso/10 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 bg-sand rounded-full px-2 py-1">
+          <button onclick="changePmQty(-1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm">-</button>
+          <span id="pm-qty" class="w-6 text-center text-sm font-bold">1</span>
+          <button onclick="changePmQty(1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm">+</button>
+        </div>
+        <button id="pm-add-btn" onclick="confirmAddToCart()" class="flex-1 bg-espresso text-cream py-2.5 px-4 rounded-full text-xs font-bold shadow">
+          Tambah • <span id="pm-total">Rp0</span>
+        </button>
       </div>
-      <div class="field">
-        <label>Harga (angka saja, tanpa Rp/titik)</label>
-        <input type="number" id="pe-price" min="0" step="500" placeholder="25000" />
+    </div>
+  </div>
+
+  <!-- ==================== CART MODAL ==================== -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-espresso/10 flex items-center justify-between bg-white">
+        <h3 class="font-serif-title text-lg font-bold text-espresso">Keranjang &amp; Checkout</h3>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-sand text-espresso font-bold">✕</button>
       </div>
-      <div class="field">
-        <label>Deskripsi Singkat</label>
-        <textarea id="pe-desc" rows="2" placeholder="Keterangan produk..."></textarea>
+      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div id="cart-items-list" class="space-y-2.5"></div>
+        <div id="checkout-form" class="space-y-3 hidden">
+          <hr class="border-espresso/10" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="co-name" type="text" placeholder="Nama Lengkap *" class="rounded-xl border border-espresso/20 bg-white px-3 py-2" />
+            <input id="co-phone" type="tel" placeholder="No. WhatsApp *" class="rounded-xl border border-espresso/20 bg-white px-3 py-2" />
+          </div>
+          <textarea id="co-address" rows="2" placeholder="Alamat Lengkap *" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2"></textarea>
+          <div class="bg-white p-3 rounded-2xl border border-espresso/15 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-espresso">📍 Lokasi Pengiriman *</span>
+              <button type="button" onclick="useMyLocation()" class="bg-terracotta text-white px-2.5 py-1 rounded-full text-[10px] font-semibold">GPS</button>
+            </div>
+            <div id="map"></div>
+            <div class="flex items-center justify-between bg-sand/70 px-3 py-2 rounded-xl">
+              <span>Jarak: <strong id="co-distance-label">Belum dipilih</strong></span>
+              <input id="co-distance-manual" type="number" step="0.1" min="0" placeholder="km" onchange="setManualDistance(this.value)" class="w-20 text-right rounded-lg border border-espresso/20 bg-white px-2 py-1 text-[11px]" />
+            </div>
+          </div>
+          <select id="co-courier" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
+            <option value="COD">COD / Kurir Toko (0–7 km)</option>
+            <option value="GoSend">GoSend / Gojek</option>
+            <option value="GrabExpress">GrabExpress</option>
+            <option value="ShopeeFood">ShopeeFood / Instan</option>
+          </select>
+          <p id="co-distance-warning" class="text-[11px] text-red-700 font-medium hidden"></p>
+          <select id="co-payment" onchange="updateCheckoutTotals()" class="w-full rounded-xl border border-espresso/20 bg-white px-3 py-2">
+            <option value="QRIS_DYNAMIC">QRIS Dinamis (Nominal Otomatis)</option>
+            <option value="COD_DP">COD (DP QRIS, sisa cash)</option>
+          </select>
+          <div class="bg-sand/80 p-3 rounded-2xl space-y-2 border border-espresso/10">
+            <div class="flex justify-between font-bold text-sm">
+              <span id="co-pay-label">Wajib Bayar:</span>
+              <span id="co-pay-now" class="text-terracotta">Rp0</span>
+            </div>
+            <div id="qris-dynamic-box" class="bg-white p-3 rounded-2xl border border-espresso/15 text-center space-y-1">
+              <div id="qris-canvas" class="flex justify-center"></div>
+              <p id="qris-amount-label" class="text-xs font-bold text-terracotta"></p>
+              <p class="text-[10px] text-espresso/60">Upload bukti &amp; kirim ke WA untuk ACC manual.</p>
+            </div>
+            <input id="co-proof-input" type="file" accept="image/*" onchange="handleProofUpload(event)" class="w-full text-[11px] bg-white rounded-xl p-1.5 border border-espresso/20" />
+            <img id="co-proof-preview" src="" alt="" class="max-h-32 rounded-xl hidden" />
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-espresso/10 space-y-1">
+            <div class="flex justify-between"><span>Subtotal</span><span id="co-subtotal">Rp0</span></div>
+            <div class="flex justify-between"><span>Ongkir Toko</span><span id="co-ongkir">Rp0</span></div>
+            <div class="flex justify-between font-bold text-sm border-t pt-1"><span>Total</span><span id="co-grand-total">Rp0</span></div>
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label>Status</label>
-        <select id="pe-soldout">
-          <option value="false">Tersedia</option>
-          <option value="true">Sold Out</option>
-        </select>
+      <div class="p-4 border-t border-espresso/10 bg-white">
+        <button id="co-submit-btn" onclick="submitOrder()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold hidden">Kirim Pesanan ke WhatsApp</button>
       </div>
-      <div class="field">
-        <label>Upload Foto (ke bucket craveory-photos)</label>
-        <input type="file" id="pe-photo-file" accept="image/*" />
-        <div id="pe-photo-status" class="status-note"></div>
-        <img id="pe-photo-preview" class="photo-preview hidden" alt="Preview foto" />
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN & DASHBOARD ==================== -->
+  <div id="admin-login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-sand/50">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl space-y-4 text-center">
+      <h2 class="font-serif-title text-xl font-bold text-espresso">Admin CRAVEORY</h2>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="PIN (Default: 1234)" class="w-full text-center rounded-xl border border-espresso/20 px-4 py-3 text-sm" />
+      <button onclick="loginAdmin()" class="w-full bg-espresso text-cream py-3 rounded-full text-xs font-bold">Masuk Dashboard</button>
+    </div>
+  </div>
+
+  <div id="admin-view" class="hidden min-h-screen flex flex-col bg-[#F5F1EB]">
+    <header class="bg-espresso text-cream sticky top-0 z-40 shadow">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <h1 class="font-serif-title font-bold text-lg">Dashboard Admin CRAVEORY</h1>
+        <div class="flex gap-2">
+          <a href="#" class="bg-white/10 px-3 py-1.5 rounded-full text-xs">Lihat Toko</a>
+          <button onclick="logoutAdmin()" class="bg-terracotta px-3 py-1.5 rounded-full text-xs font-semibold">Keluar</button>
+        </div>
       </div>
-      <div class="field">
-        <label>URL Foto (otomatis terisi saat upload)</label>
-        <input type="text" id="pe-photo-url" placeholder="https://..." />
+      <nav class="max-w-6xl mx-auto px-4 flex gap-1 text-xs font-semibold">
+        <button onclick="switchAdminTab('analytics')" id="tab-btn-analytics" class="admin-tab-btn px-4 py-2.5 border-b-2 border-terracotta text-white">📊 Laporan</button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">📦 Pesanan</button>
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">🍰 Produk &amp; Sold Out</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 border-b-2 border-transparent text-cream/70">⚙️ Pengaturan</button>
+      </nav>
+    </header>
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+      <section id="tab-analytics" class="admin-tab space-y-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Omzet (ACC)</p><p id="stat-omzet" class="text-lg font-bold mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Cash/COD</p><p id="stat-cash" class="text-lg font-bold text-sage mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">QRIS/DP</p><p id="stat-transfer" class="text-lg font-bold text-terracotta mt-1">Rp0</p></div>
+          <div class="bg-white p-4 rounded-2xl"><p class="text-espresso/60">Laba Bersih</p><p id="stat-profit" class="text-lg font-bold mt-1">Rp0</p></div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl"><canvas id="chart-bestseller" height="120"></canvas></div>
+      </section>
+      <section id="tab-orders" class="admin-tab hidden space-y-3"><div id="admin-orders-list" class="space-y-3"></div></section>
+      <section id="tab-products" class="admin-tab hidden space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-base">Kelola Produk (Real-Time)</h3>
+          <button onclick="openProductEditor()" class="bg-espresso text-cream px-4 py-2 rounded-full text-xs font-bold">+ Tambah Produk</button>
+        </div>
+        <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+      <section id="tab-settings" class="admin-tab hidden">
+        <div class="bg-white p-5 rounded-2xl max-w-2xl space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-semibold block mb-1">Nama Toko</label><input id="set-name" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">WA Admin (628...)</label><input id="set-wa" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">Maks COD (km)</label><input id="set-max-cod" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">Ongkir/km</label><input id="set-ongkir-km" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">DP (%)</label><input id="set-dp-pct" type="number" class="w-full rounded-xl border px-3 py-2" /></div>
+            <div><label class="font-semibold block mb-1">PIN Admin</label><input id="set-pin" class="w-full rounded-xl border px-3 py-2" /></div>
+          </div>
+          <div><label class="font-semibold block mb-1">Payload QRIS Statis</label><textarea id="set-qris" rows="2" class="w-full rounded-xl border px-3 py-2 font-mono text-[10px]"></textarea></div>
+          <button onclick="saveSettings()" class="bg-espresso text-cream px-5 py-2.5 rounded-full font-bold">Simpan &amp; Sinkron Real-Time</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PRODUCT EDITOR MODAL ==================== -->
+  <div id="product-editor-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b flex justify-between items-center">
+        <h3 id="pe-heading" class="font-serif-title font-bold text-lg">Edit Produk</h3>
+        <button onclick="closeProductEditor()" class="w-8 h-8 rounded-full bg-sand font-bold">✕</button>
       </div>
-      <div class="modal-footer">
-        <button id="modal-cancel-btn" class="btn">Batal</button>
-        <button id="modal-save-btn" class="btn btn-primary">Simpan</button>
+      <div class="p-5 overflow-y-auto flex-1 space-y-3 text-xs">
+        <input id="pe-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="pe-name" placeholder="Nama Produk *" class="rounded-xl border px-3 py-2" />
+          <input id="pe-category" placeholder="Kategori" class="rounded-xl border px-3 py-2" />
+        </div>
+        <textarea id="pe-desc" rows="2" placeholder="Deskripsi" class="w-full rounded-xl border px-3 py-2"></textarea>
+        <div class="flex gap-3">
+          <label class="flex items-center gap-2"><input id="pe-bestseller" type="checkbox" /> ⭐ Best Seller</label>
+          <label class="flex items-center gap-2"><input id="pe-soldout" type="checkbox" /> 🚫 Sold Out</label>
+          <label class="flex items-center gap-2"><input id="pe-flavor-required" type="checkbox" /> Wajib Varian</label>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <input id="pe-photo-url" placeholder="URL foto (https://...) atau upload dari galeri" class="flex-1 rounded-xl border px-3 py-2" />
+            <label class="bg-sand border px-3 py-2 rounded-xl font-bold cursor-pointer shrink-0">
+              Upload
+              <input id="pe-photo-file" type="file" accept="image/*" onchange="uploadProductPhoto(event)" class="hidden" />
+            </label>
+          </div>
+          <p id="pe-photo-status" class="text-[11px] text-espresso/60"></p>
+          <img id="pe-photo-preview" src="" alt="" class="w-full h-36 object-cover rounded-xl hidden border" />
+        </div>
+        <div class="flex justify-between items-center"><span class="font-bold">Ukuran (Label, Harga, Maks Rasa)</span><button type="button" onclick="addPeSizeRow()" class="text-terracotta font-bold">+ Ukuran</button></div>
+        <div id="pe-sizes-list" class="space-y-2"></div>
+        <div class="flex justify-between items-center"><span class="font-bold">Varian &amp; Filling</span><button type="button" onclick="addPeFlavorRow()" class="text-terracotta font-bold">+ Varian</button></div>
+        <div id="pe-flavors-list" class="space-y-2"></div>
+      </div>
+      <div class="p-4 border-t flex justify-end gap-2">
+        <button onclick="closeProductEditor()" class="px-4 py-2 rounded-full bg-sand">Batal</button>
+        <button onclick="saveProductFromEditor()" class="px-5 py-2 rounded-full bg-espresso text-cream font-bold">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ===== KONFIGURASI SUPABASE =====
     const SUPABASE_URL = 'https://qcuqbdejpqmvgshupoos.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjdXFiZGVqcHFtdmdzaHVwb29zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMzU4OTYsImV4cCI6MjExMzYxMTg5Nn0.63qS0PrXmNPk8tKlRkh6xsq0T_6Naxda3hJVc5K_Yss';
-    const STORE_KEY = 'craveory_store_cache_v2';
-    const STORAGE_BUCKET = 'craveory-photos';
-    const POLL_MS = 4000;
+    const STORE_KEY = 'craveory_rt_v1';
+    const DEFAULT_QRIS = '00020101021126570011ID.DANA.WWW011893600915303829969702090382996970303UMI51440014ID.CO.QRIS.WWW0215ID10266723413060303UMI5204581253033605802ID5920Craveory.id, Makanan6005Depok6105164576304360E';
 
     const DEFAULT_DATA = {
-      settings: { storeName: 'Craveory' },
+      settings: { name: 'CRAVEORY', wa: '6281234567890', lat: -6.402484, lng: 106.794241, maxCodKm: 7, ongkirPerKm: 2000, dpPct: 50, pin: '1234', qrisPayload: DEFAULT_QRIS },
       products: [
-        { id: 'ferdgie-brownies', name: 'Ferdgie Brownies', category: 'Bakery', price: 35000, desc: 'Fudgy brownies rich & chewy.', photo: '', soldOut: false },
-        { id: 'bunmeup', name: 'BunMeUp', category: 'Bakery', price: 25000, desc: 'Roti lembut panggang fresh.', photo: '', soldOut: false },
-        { id: 'soft-balls-ubi', name: 'Soft Balls Ubi', category: 'Snack', price: 18000, desc: 'Bola ubi lembut manis pas.', photo: '', soldOut: false }
-      ]
+        { id: 'p_cookies', name: "Thickie's Soft Cookies", category: 'Dessert', desc: '1 pcs pilih 1 rasa, 4 pcs mix 4 rasa.', photo: '', isBestSeller: true, soldOut: false, flavorRequired: true, maxFlavors: 1, sizes: [{ label: '1 pcs', price: 15000, maxFlavors: 1 }, { label: '4 pcs', price: 55000, maxFlavors: 4 }], flavors: [{ label: 'Cokelat', extraBySize: {}, fillings: [] }, { label: 'Tiramisu', extraBySize: { '4 pcs': 4000 }, fillings: [] }] },
+        { id: 'p_bunmeup', name: 'BunMeUp', category: 'Dessert', desc: 'Varian & filling sesuai ukuran.', photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, maxFlavors: 1, sizes: [{ label: 'Mini Box [7 pcs]', price: 24000, maxFlavors: 1 }, { label: 'Box [20 pcs]', price: 65000, maxFlavors: 2 }], flavors: [{ label: 'Matcha Flow', extraBySize: {}, fillings: [{ label: 'Mozza', extraBySize: { 'Mini Box [7 pcs]': 3000, 'Box [20 pcs]': 8500 } }] }] },
+      ],
+      orders: [], expenses: [],
     };
 
-    let state = loadLocalState();
-    let isPushing = false;
-    let isPulling = false;
-    let lastUpdatedAt = null;
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || structuredClone(DEFAULT_DATA);
+    let cart = [], activeCategory = 'Semua', currentPmProduct = null, pmSizeIdx = 0, pmFlavorIdxs = [], pmFillingIdx = -1, pmQty = 1;
+    let map = null, userMarker = null, currentDistanceKm = null, currentProofBase64 = '', isAdminLoggedIn = false;
+    const fmtRp = (n) => 'Rp' + (Number(n) || 0).toLocaleString('id-ID');
+    const isCloudEnabled = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
-    function isCloudEnabled() {
-      return (
-        SUPABASE_URL.startsWith('https://') &&
-        SUPABASE_ANON_KEY.startsWith('eyJ') &&
-        SUPABASE_ANON_KEY.length > 50
-      );
-    }
-
-    function setSyncStatus(mode, text) {
-      const el = document.getElementById('sync-status');
-      el.className = 'sync-pill ' + mode;
-      el.textContent = text;
-    }
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.products)) return parsed;
-        }
-      } catch {}
-      return structuredClone(DEFAULT_DATA);
-    }
-
-    function saveLocalState() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      } catch {}
-    }
-
-    function formatRupiah(num) {
-      const n = Number(num) || 0;
-      return 'Rp' + n.toLocaleString('id-ID');
-    }
-
-    function placeholderImg(name) {
-      const label = encodeURIComponent((name || 'Craveory').slice(0, 18));
-      return `data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%25" height="100%25" fill="%23efeae4"/><text x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%236f655c" font-family="sans-serif" font-size="22" font-weight="bold">${label}</text></svg>`;
-    }
-
-    async function pullCloudState(forceRender = false) {
-      if (!isCloudEnabled()) {
-        setSyncStatus('offline', '• Key belum diisi');
-        return;
-      }
-      if (isPushing || isPulling) return;
-      isPulling = true;
-      try {
-        const url = `${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main&select=data,updated_at&t=${Date.now()}`;
-        const res = await fetch(url, {
-          cache: 'no-store',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          },
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows[0] && rows[0].data && Array.isArray(rows[0].data.products)) {
-          const serverUpdated = rows[0].updated_at || null;
-          if (forceRender || serverUpdated !== lastUpdatedAt) {
-            lastUpdatedAt = serverUpdated;
-            state = {
-              settings: { ...DEFAULT_DATA.settings, ...(rows[0].data.settings || {}) },
-              products: rows[0].data.products.map((p) => ({
-                id: String(p.id || ''),
-                name: String(p.name || 'Produk'),
-                category: String(p.category || ''),
-                price: Number(p.price) || 0,
-                desc: String(p.desc || ''),
-                photo: String(p.photo || ''),
-                soldOut: Boolean(p.soldOut),
-              })),
-            };
-            saveLocalState();
-            renderAll();
-          }
-          const tText = lastUpdatedAt
-            ? 'Update terakhir: ' + new Date(lastUpdatedAt).toLocaleTimeString('id-ID')
-            : 'Terhubung ke Supabase';
-          document.getElementById('last-sync-text').textContent = tText;
-          setSyncStatus('live', '• Live');
-        } else {
-          setSyncStatus('offline', '• Baris main kosong');
-        }
-      } catch (err) {
-        setSyncStatus('offline', '• Offline');
-      } finally {
-        isPulling = false;
-      }
-    }
+   async function pullCloudState() {
+     localStorage.setItem(STORE_KEY, JSON.stringify(state));
+     if (!isCloudEnabled()) {
+       document.getElementById('sync-status').textContent = '• Lokal';
+       return;
+     }
+     try {
+       const res = await fetch(
+         `${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main&select=data&t=${Date.now()}`,
+         {
+           cache: 'no-store',
+           headers: {
+             apikey: SUPABASE_ANON_KEY,
+             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+           },
+         }
+       );
+       if (!res.ok) throw new Error('HTTP ' + res.status);
+       const rows = await res.json();
+       if (Array.isArray(rows) && rows[0]?.data?.products?.length) {
+         state = {
+           ...structuredClone(DEFAULT_DATA),
+           ...rows[0].data,
+           settings: { ...DEFAULT_DATA.settings, ...(rows[0].data.settings || {}) },
+         };
+         localStorage.setItem(STORE_KEY, JSON.stringify(state));
+       }
+       document.getElementById('sync-status').textContent = '• Live';
+     } catch {
+       document.getElementById('sync-status').textContent = '• Offline';
+     }
+   }
 
     async function pushCloudState() {
-      saveLocalState();
-      if (!isCloudEnabled()) {
-        alert('SUPABASE_ANON_KEY belum diisi dengan token eyJhbGci... yang benar.');
-        setSyncStatus('offline', '• Key belum diisi');
-        return false;
-      }
-      isPushing = true;
-      setSyncStatus('', '• Menyimpan...');
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?on_conflict=id`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=representation',
-          },
-          body: JSON.stringify([{
-            id: 'main',
-            data: state,
-            updated_at: new Date().toISOString(),
-          }]),
-        });
-        const rawText = await res.text();
-        let updated = [];
-        try { updated = JSON.parse(rawText); } catch {}
-        if (!res.ok || !Array.isArray(updated) || updated.length === 0) {
-          alert(`Gagal simpan (${res.status}): ${rawText.slice(0, 180)}`);
-          setSyncStatus('offline', '• Offline');
-          return false;
-        }
-        lastUpdatedAt = updated[0].updated_at || new Date().toISOString();
-        document.getElementById('last-sync-text').textContent =
-          'Update terakhir: ' + new Date(lastUpdatedAt).toLocaleTimeString('id-ID');
-        setSyncStatus('live', '• Live');
-        return true;
-      } catch (err) {
-        alert('Gagal simpan (jaringan): ' + (err?.message || err));
-        setSyncStatus('offline', '• Offline');
-        return false;
-      } finally {
-        isPushing = false;
-      }
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      if (!isCloudEnabled()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/craveory_store?id=eq.main`, {
+        method: 'PATCH',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+           Prefer: 'return=representation',
+         },
+         body: JSON.stringify({ data: state, updated_at: new Date().toISOString() }),
+       });
+       const updated = await res.json();
+       if (!res.ok || !Array.isArray(updated) || updated.length === 0) {
+         alert('Gagal simpan ke Supabase (cek RLS / baris id=main).');
+         document.getElementById('sync-status').textContent = '• Offline';
+         return;
+       }
+       document.getElementById('sync-status').textContent = '• Live';
     }
 
     async function uploadProductPhoto(e) {
@@ -439,176 +390,216 @@
       if (!file) return;
       const status = document.getElementById('pe-photo-status');
       const preview = document.getElementById('pe-photo-preview');
-      if (!isCloudEnabled()) {
-        status.textContent = 'Isi SUPABASE_ANON_KEY dulu.';
-        return;
-      }
+      if (!isCloudEnabled()) { status.textContent = 'Supabase belum aktif.'; return; }
       status.textContent = 'Mengupload foto...';
-      const rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const ext = rawExt || 'jpg';
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
       const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
       try {
-        const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
+        const res = await fetch(`${SUPABASE_URL}/storage/v1/object/craveory-photos/${path}`, {
           method: 'POST',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': file.type || 'image/jpeg',
-            'x-upsert': 'true',
-          },
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'true' },
           body: file,
         });
-        if (!res.ok) {
-          const msg = await res.text();
-          throw new Error(`HTTP ${res.status}: ${msg.slice(0, 100)}`);
-        }
-        const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`;
+        if (!res.ok) throw new Error('Upload gagal');
+        const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/craveory-photos/${path}`;
         document.getElementById('pe-photo-url').value = publicUrl;
         preview.src = publicUrl;
         preview.classList.remove('hidden');
         status.textContent = 'Foto terupload. Klik Simpan.';
-      } catch (err) {
-        status.textContent = 'Gagal upload foto: ' + (err?.message || 'cek bucket craveory-photos & policy.');
+      } catch {
+        status.textContent = 'Gagal upload. Cek bucket craveory-photos & policy.';
       }
     }
 
-    function renderCustomer() {
-      const grid = document.getElementById('product-grid');
-      grid.innerHTML = state.products.map((p) => {
-        const imgSrc = p.photo && p.photo.startsWith('http') ? p.photo : placeholderImg(p.name);
-        return `
-          <article class="card ${p.soldOut ? 'sold-out' : ''}">
-            ${p.soldOut ? '<span class="badge">Sold Out</span>' : ''}
-            <img src="${imgSrc}" alt="${p.name}" loading="lazy" />
-            <div class="card-body">
-              <div class="card-cat">${p.category || 'Menu'}</div>
-              <h3 class="card-title">${p.name}</h3>
-              <p class="card-desc">${p.desc || ''}</p>
-              <div class="card-price">${formatRupiah(p.price)}</div>
-            </div>
-          </article>
-        `;
-      }).join('');
+    function crc16(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) { crc ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1); crc &= 0xFFFF; }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function renderDynamicQris(amount) {
+      const box = document.getElementById('qris-dynamic-box'), target = document.getElementById('qris-canvas'), label = document.getElementById('qris-amount-label');
+      const amt = Math.round(Number(amount) || 0), raw = (state.settings.qrisPayload || DEFAULT_QRIS).trim();
+      if (!amt || !raw || typeof QRCode === 'undefined') return box.classList.add('hidden');
+      let base = raw.replace('010211', '010212');
+      const i = base.lastIndexOf('6304'); if (i !== -1) base = base.slice(0, i);
+      const s = String(amt), payload = base + '54' + String(s.length).padStart(2, '0') + s + '6304';
+      target.innerHTML = ''; new QRCode(target, { text: payload + crc16(payload), width: 170, height: 170 });
+      label.textContent = 'Nominal otomatis: ' + fmtRp(amt); box.classList.remove('hidden');
     }
 
-    function renderAdmin() {
-      const list = document.getElementById('admin-list');
-      list.innerHTML = state.products.map((p) => {
-        const imgSrc = p.photo && p.photo.startsWith('http') ? p.photo : placeholderImg(p.name);
-        return `
-          <div class="admin-row">
-            <img class="admin-thumb" src="${imgSrc}" alt="${p.name}" />
-            <div class="admin-info">
-              <h4>${p.name}</h4>
-              <div>${formatRupiah(p.price)} · ${p.soldOut ? '<strong style="color:var(--danger)">Sold Out</strong>' : '<strong style="color:var(--ok)">Tersedia</strong>'}</div>
-            </div>
-            <div class="admin-actions">
-              <button class="btn ${p.soldOut ? 'btn-primary' : 'btn-danger'}" onclick="toggleSoldOut('${p.id}')">
-                ${p.soldOut ? 'Set Tersedia' : 'Sold Out'}
-              </button>
-              <button class="btn" onclick="openEditModal('${p.id}')">Edit</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderAll() {
-      renderCustomer();
-      renderAdmin();
-    }
-
-    async function toggleSoldOut(id) {
-      const item = state.products.find((p) => p.id === id);
-      if (!item) return;
-      item.soldOut = !item.soldOut;
-      renderAll();
-      await pushCloudState();
-    }
-
-    function openEditModal(id) {
-      const item = id ? state.products.find((p) => p.id === id) : null;
-      document.getElementById('modal-title').textContent = item ? 'Edit Produk' : 'Tambah Produk';
-      document.getElementById('pe-id').value = item ? item.id : '';
-      document.getElementById('pe-name').value = item ? item.name : '';
-      document.getElementById('pe-category').value = item ? (item.category || '') : '';
-      document.getElementById('pe-price').value = item ? (Number(item.price) || 0) : '';
-      document.getElementById('pe-desc').value = item ? (item.desc || '') : '';
-      document.getElementById('pe-soldout').value = item && item.soldOut ? 'true' : 'false';
-      document.getElementById('pe-photo-url').value = item ? (item.photo || '') : '';
-      document.getElementById('pe-photo-file').value = '';
-      document.getElementById('pe-photo-status').textContent = '';
-      const preview = document.getElementById('pe-photo-preview');
-      if (item && item.photo && item.photo.startsWith('http')) {
-        preview.src = item.photo;
-        preview.classList.remove('hidden');
-      } else {
-        preview.classList.add('hidden');
-      }
-      document.getElementById('product-modal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('product-modal').classList.add('hidden');
-    }
-
-    async function saveProductFromModal() {
-      const idVal = document.getElementById('pe-id').value.trim();
-      const name = document.getElementById('pe-name').value.trim();
-      const category = document.getElementById('pe-category').value.trim();
-      const price = Math.max(0, Number(document.getElementById('pe-price').value) || 0);
-      const desc = document.getElementById('pe-desc').value.trim();
-      const soldOut = document.getElementById('pe-soldout').value === 'true';
-      const photo = document.getElementById('pe-photo-url').value.trim();
-
-      if (!name) {
-        alert('Nama produk wajib diisi.');
-        return;
-      }
-
-      if (idVal) {
-        const idx = state.products.findIndex((p) => p.id === idVal);
-        if (idx >= 0) {
-          state.products[idx] = { ...state.products[idx], name, category, price, desc, soldOut, photo };
-        }
-      } else {
-        const newId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36);
-        state.products.push({ id: newId, name, category, price, desc, soldOut, photo });
-      }
-
-      renderAll();
-      closeModal();
-      await pushCloudState();
-    }
-
-    function applyRoute() {
-      const isAdmin = location.hash === '#admin';
+    function handleRoute() {
+      const isAdmin = window.location.hash === '#admin';
       document.getElementById('customer-view').classList.toggle('hidden', isAdmin);
-      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
-      document.getElementById('toggle-view-btn').textContent = isAdmin ? 'Lihat Toko' : 'Admin';
+      document.getElementById('admin-login-view').classList.toggle('hidden', !isAdmin || isAdminLoggedIn);
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin || !isAdminLoggedIn);
+      if (isAdmin && isAdminLoggedIn) renderAdminAll(); else if (!isAdmin) renderCustomerAll();
+    }
+    window.addEventListener('hashchange', handleRoute);
+
+    const getExtra = (obj, sizeLabel) => obj?.extraBySize?.[sizeLabel] ?? obj?.extraBySize?.['*'] ?? 0;
+    const getMaxFl = (p, s) => (s?.maxFlavors !== '' && s?.maxFlavors !== undefined) ? Number(s.maxFlavors) : (p.maxFlavors ?? 1);
+
+    function renderCustomerAll() {
+      document.getElementById('store-name-header').textContent = state.settings.name;
+      document.getElementById('hero-cod-km').textContent = state.settings.maxCodKm;
+      const cats = ['Semua', ...new Set(state.products.map(p => p.category || 'Menu'))];
+      document.getElementById('category-tabs').innerHTML = cats.map(c => `<button onclick="activeCategory='${c}';renderCustomerAll()" class="px-4 py-1.5 rounded-full text-xs font-semibold ${activeCategory === c ? 'bg-espresso text-cream' : 'bg-white text-espresso border'}">${c}</button>`).join('');
+      const list = (activeCategory === 'Semua' ? [...state.products] : state.products.filter(p => (p.category || 'Menu') === activeCategory)).sort((a, b) => (a.soldOut ? 1 : 0) - (b.soldOut ? 1 : 0) || (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+      document.getElementById('product-grid').innerHTML = list.map(p => {
+        const minP = Math.min(...(p.sizes || [{ price: 0 }]).map(s => s.price));
+        return `<div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl overflow-hidden border ${p.soldOut ? 'opacity-65' : ''} cursor-pointer flex flex-col">
+          <div class="aspect-[4/3] bg-sand relative">${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : `<div class="h-full flex items-center justify-center text-xs text-espresso/40">${p.name}</div>`}${p.soldOut ? '<span class="absolute top-2 right-2 bg-stone-800 text-white text-[10px] px-2 py-0.5 rounded-full">Sold Out</span>' : (p.isBestSeller ? '<span class="absolute top-2 right-2 bg-amber-400 text-[10px] font-bold px-2 py-0.5 rounded-full">⭐ Best Seller</span>' : '')}</div>
+          <div class="p-3 flex-1 flex flex-col justify-between"><h3 class="font-bold text-sm">${p.name}</h3><div class="flex justify-between items-center mt-2"><span class="text-xs font-bold text-terracotta">Mulai ${fmtRp(minP)}</span><span class="bg-espresso text-cream text-[10px] px-2.5 py-1 rounded-full">${p.soldOut ? 'Habis' : 'Pilih'}</span></div></div>
+        </div>`;
+      }).join('');
+      document.getElementById('cart-badge').textContent = cart.reduce((a, b) => a + b.qty, 0);
     }
 
-    // Event bindings
-    document.getElementById('toggle-view-btn').addEventListener('click', () => {
-      location.hash = location.hash === '#admin' ? '' : '#admin';
-    });
-    document.getElementById('add-product-btn').addEventListener('click', () => openEditModal(null));
-    document.getElementById('refresh-cloud-btn').addEventListener('click', () => pullCloudState(true));
-    document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
-    document.getElementById('modal-save-btn').addEventListener('click', saveProductFromModal);
-    document.getElementById('pe-photo-file').addEventListener('change', uploadProductPhoto);
-    window.addEventListener('hashchange', applyRoute);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) pullCloudState();
-    });
+    function openProductModal(id) {
+      currentPmProduct = state.products.find(p => p.id === id); if (!currentPmProduct) return;
+      pmSizeIdx = 0; pmFlavorIdxs = (currentPmProduct.flavorRequired !== false && currentPmProduct.flavors?.length) ? [0] : []; pmFillingIdx = -1; pmQty = 1;
+      document.getElementById('pm-title').textContent = currentPmProduct.name;
+      document.getElementById('pm-desc').textContent = currentPmProduct.desc || '';
+      document.getElementById('pm-soldout-badge').classList.toggle('hidden', !currentPmProduct.soldOut);
+      document.getElementById('pm-bestseller-badge').classList.toggle('hidden', !currentPmProduct.isBestSeller || !!currentPmProduct.soldOut);
+      document.getElementById('pm-add-btn').disabled = !!currentPmProduct.soldOut;
+      const img = document.getElementById('pm-img'), ph = document.getElementById('pm-img-placeholder');
+      if (currentPmProduct.photo) { img.src = currentPmProduct.photo; img.classList.remove('hidden'); ph.classList.add('hidden'); } else { img.classList.add('hidden'); ph.classList.remove('hidden'); }
+      renderPmOptions(); document.getElementById('product-modal').classList.remove('hidden');
+    }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+    function togglePmFlavor(i) {
+      const req = currentPmProduct.flavorRequired !== false, max = getMaxFl(currentPmProduct, currentPmProduct.sizes[pmSizeIdx]), pos = pmFlavorIdxs.indexOf(i);
+      if (max === 1) { pmFlavorIdxs = (!req && pos >= 0) ? [] : [i]; pmFillingIdx = -1; }
+      else if (pos >= 0) { if (!req || pmFlavorIdxs.length > 1) pmFlavorIdxs.splice(pos, 1); }
+      else if (!max || pmFlavorIdxs.length < max) pmFlavorIdxs.push(i);
+      renderPmOptions();
+    }
+    function renderPmOptions() {
+      const sizes = currentPmProduct.sizes || [], sz = sizes[pmSizeIdx] || { label: 'Standard', price: 0 }, flavors = currentPmProduct.flavors || [];
+      document.getElementById('pm-sizes').innerHTML = sizes.map((s, i) => `<button onclick="pmSizeIdx=${i};renderPmOptions()" class="p-2.5 rounded-xl border text-left text-xs ${pmSizeIdx === i ? 'border-espresso bg-espresso/5 font-bold' : 'bg-white'}"><div>${s.label}</div><div class="text-terracotta">${fmtRp(s.price)}</div></button>`).join('');
+      document.getElementById('pm-flavor-limit-label').textContent = `${currentPmProduct.flavorRequired === false ? 'Opsional' : 'Wajib'} • Maks ${getMaxFl(currentPmProduct, sz) || 'Bebas'}`;
+      document.getElementById('pm-flavors').innerHTML = flavors.map((f, i) => `<button onclick="togglePmFlavor(${i})" class="px-3 py-1.5 rounded-full border text-xs ${pmFlavorIdxs.includes(i) ? 'bg-espresso text-cream font-bold' : 'bg-white'}">${f.label}${getExtra(f, sz.label) ? ' +' + fmtRp(getExtra(f, sz.label)) : ''}</button>`).join('');
+      const fillings = (pmFlavorIdxs.length === 1 ? flavors[pmFlavorIdxs[0]]?.fillings : []) || [];
+      document.getElementById('pm-filling-section').classList.toggle('hidden', !fillings.length);
+      document.getElementById('pm-fillings').innerHTML = fillings.map((fl, i) => `<button onclick="pmFillingIdx=${pmFillingIdx === i ? -1 : i};renderPmOptions()" class="px-3 py-1.5 rounded-full border text-xs ${pmFillingIdx === i ? 'bg-terracotta text-white font-bold' : 'bg-white'}">${fl.label}${getExtra(fl, sz.label) ? ' +' + fmtRp(getExtra(fl, sz.label)) : ''}</button>`).join('');
+      document.getElementById('pm-qty').textContent = pmQty;
+      const unit = (sz.price || 0) + pmFlavorIdxs.reduce((a, i) => a + getExtra(flavors[i], sz.label), 0) + (pmFillingIdx >= 0 ? getExtra(fillings[pmFillingIdx], sz.label) : 0);
+      document.getElementById('pm-total').textContent = fmtRp(unit * pmQty);
+    }
+    function changePmQty(d) { pmQty = Math.max(1, pmQty + d); renderPmOptions(); }
+    function confirmAddToCart() {
+      if (currentPmProduct.soldOut) return;
+      const flavors = currentPmProduct.flavors || [], sz = currentPmProduct.sizes[pmSizeIdx] || { label: 'Standard', price: 0 };
+      if (currentPmProduct.flavorRequired !== false && flavors.length && !pmFlavorIdxs.length) return alert('Pilih varian dulu.');
+      const chosen = pmFlavorIdxs.map(i => flavors[i]).filter(Boolean);
+      const filling = (chosen.length === 1 && pmFillingIdx >= 0) ? chosen[0].fillings?.[pmFillingIdx] : null;
+      const unitPrice = (sz.price || 0) + chosen.reduce((a, f) => a + getExtra(f, sz.label), 0) + (filling ? getExtra(filling, sz.label) : 0);
+      cart.push({ id: Date.now(), name: currentPmProduct.name, size: sz.label, flavor: chosen.map(f => f.label).join(' + '), filling: filling?.label || '', note: document.getElementById('pm-note').value.trim(), qty: pmQty, unitPrice });
+      closeProductModal(); renderCustomerAll();
+    }
 
-    // Init
-    applyRoute();
-    renderAll();
-    pullCloudState(true);
-    setInterval(() => {
-      if (!document.hidden) pullCloudState();
-    }, POLL_MS);
+    function openCartModal() { renderCartItems(); document.getElementById('cart-modal').classList.remove('hidden'); if (cart.length) setTimeout(initMap, 200); }
+    function closeCartModal() { document.getElementById('cart-modal').classList.add('hidden'); }
+    function renderCartItems() {
+      const empty = !cart.length;
+      document.getElementById('checkout-form').classList.toggle('hidden', empty); document.getElementById('co-submit-btn').classList.toggle('hidden', empty);
+      document.getElementById('cart-items-list').innerHTML = empty ? '<p class="text-center py-6 text-espresso/60">Keranjang kosong.</p>' : cart.map((it, i) => `<div class="bg-white p-3 rounded-2xl flex justify-between"><div><p class="font-bold">${it.name} (${it.size})</p><p class="text-[11px] text-espresso/70">${it.flavor || ''} ${it.filling ? '• ' + it.filling : ''}</p><p class="text-terracotta font-bold">${fmtRp(it.unitPrice * it.qty)}</p></div><button onclick="cart.splice(${i},1);renderCartItems();renderCustomerAll()" class="text-red-700 font-bold">Hapus</button></div>`).join('');
+      updateCheckoutTotals();
+    }
+    function initMap() {
+      if (map || typeof L === 'undefined') return map?.invalidateSize();
+      map = L.map('map').setView([state.settings.lat, state.settings.lng], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      map.on('click', (e) => {
+        if (userMarker) userMarker.setLatLng(e.latlng); else userMarker = L.marker(e.latlng).addTo(map);
+        const R = 6371, dLat = (e.latlng.lat - state.settings.lat) * Math.PI / 180, dLon = (e.latlng.lng - state.settings.lng) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(state.settings.lat * Math.PI / 180) * Math.cos(e.latlng.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+        currentDistanceKm = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+        document.getElementById('co-distance-label').textContent = currentDistanceKm + ' km'; updateCheckoutTotals();
+      });
+    }
+    function useMyLocation() { navigator.geolocation?.getCurrentPosition(p => { map?.setView([p.coords.latitude, p.coords.longitude], 15); currentDistanceKm = 1; updateCheckoutTotals(); }); }
+    function setManualDistance(v) { currentDistanceKm = Math.max(0, parseFloat(v) || 0); document.getElementById('co-distance-label').textContent = currentDistanceKm + ' km'; updateCheckoutTotals(); }
+    function updateCheckoutTotals() {
+      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0), dist = currentDistanceKm ?? 0, courier = document.getElementById('co-courier'), pay = document.getElementById('co-payment');
+      const over = dist > state.settings.maxCodKm;
+      document.getElementById('co-distance-warning').classList.toggle('hidden', !over);
+      if (over) { if (courier.value === 'COD') courier.value = 'GoSend'; pay.value = 'QRIS_DYNAMIC'; pay.disabled = true; } else pay.disabled = false;
+      const ongkir = courier.value === 'COD' ? Math.round(dist * state.settings.ongkirPerKm) : 0, grand = subtotal + ongkir;
+      const payNow = pay.value === 'COD_DP' ? Math.round(grand * (state.settings.dpPct / 100)) : grand;
+      document.getElementById('co-subtotal').textContent = fmtRp(subtotal); document.getElementById('co-ongkir').textContent = fmtRp(ongkir);
+      document.getElementById('co-grand-total').textContent = fmtRp(grand); document.getElementById('co-pay-now').textContent = fmtRp(payNow);
+      renderDynamicQris(payNow);
+    }
+    function handleProofUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { currentProofBase64 = r.result; const img = document.getElementById('co-proof-preview'); img.src = r.result; img.classList.remove('hidden'); }; r.readAsDataURL(f); }
+    async function submitOrder() {
+      const name = document.getElementById('co-name').value.trim(), phone = document.getElementById('co-phone').value.trim(), address = document.getElementById('co-address').value.trim();
+      if (!name || !phone || !address) return alert('Lengkapi data.');
+      const subtotal = cart.reduce((a, b) => a + b.unitPrice * b.qty, 0), ongkir = document.getElementById('co-courier').value === 'COD' ? Math.round((currentDistanceKm || 0) * state.settings.ongkirPerKm) : 0, grandTotal = subtotal + ongkir;
+      const order = { id: 'CRV-' + Date.now().toString().slice(-6), customer: name, phone, address, items: [...cart], grandTotal, status: 'PENDING', proof: currentProofBase64 };
+      state.orders.unshift(order); await pushCloudState();
+      const msg = `Halo *${state.settings.name}*! Order *${order.id}* (${name}) Total *${fmtRp(grandTotal)}*:\n` + order.items.map(i => `- ${i.name} (${i.size}) ${i.flavor || ''} ${i.filling || ''} x${i.qty}`).join('\n');
+      window.open(`https://wa.me/${state.settings.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+      cart = []; closeCartModal(); renderCustomerAll();
+    }
+
+    function loginAdmin() { if (document.getElementById('admin-pin-input').value === state.settings.pin) { isAdminLoggedIn = true; handleRoute(); } else alert('PIN salah'); }
+    function logoutAdmin() { isAdminLoggedIn = false; window.location.hash = ''; handleRoute(); }
+    function switchAdminTab(t) { document.querySelectorAll('.admin-tab').forEach(e => e.classList.add('hidden')); document.getElementById('tab-' + t).classList.remove('hidden'); }
+    async function renderAdminAll() {
+      await pullCloudState();
+      const acc = state.orders.filter(o => o.status === 'ACC'), omzet = acc.reduce((a, b) => a + b.grandTotal, 0);
+      document.getElementById('stat-omzet').textContent = fmtRp(omzet); document.getElementById('stat-profit').textContent = fmtRp(omzet);
+      document.getElementById('admin-orders-list').innerHTML = state.orders.map((o, i) => `<div class="bg-white p-4 rounded-2xl text-xs flex justify-between items-center"><div><b>${o.id}</b> • ${o.customer} • ${fmtRp(o.grandTotal)} (${o.status})</div>${o.status !== 'ACC' ? `<button onclick="accOrder(${i})" class="bg-espresso text-cream px-3 py-1 rounded-full font-bold">ACC</button>` : ''}</div>`).join('');
+      document.getElementById('admin-products-list').innerHTML = state.products.map(p => `
+        <div class="bg-white p-4 rounded-2xl text-xs space-y-2">
+          ${p.photo ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-36 object-cover rounded-xl" />` : `<div class="w-full h-36 rounded-xl bg-sand flex items-center justify-center text-[11px] text-espresso/50">Belum ada foto</div>`}
+          <div class="font-bold text-sm">${p.name} ${p.soldOut ? '(Sold Out)' : ''}</div>
+          <div class="flex gap-2">
+            <button onclick="toggleSoldOut('${p.id}')" class="bg-stone-800 text-white px-3 py-1 rounded-full">${p.soldOut ? 'Tersedia' : 'Sold Out'}</button>
+            <button onclick="openProductEditor('${p.id}')" class="bg-sand px-3 py-1 rounded-full font-bold">Edit</button>
+          </div>
+        </div>
+      `).join('');
+      const s = state.settings; ['name','wa','max-cod','ongkir-km','dp-pct','pin','qris'].forEach(k => { const el = document.getElementById('set-' + k); if (el) el.value = s[k === 'max-cod' ? 'maxCodKm' : k === 'ongkir-km' ? 'ongkirPerKm' : k === 'dp-pct' ? 'dpPct' : k === 'qris' ? 'qrisPayload' : k] ?? ''; });
+    }
+    async function accOrder(i) { state.orders[i].status = 'ACC'; await pushCloudState(); renderAdminAll(); }
+    async function toggleSoldOut(id) { const p = state.products.find(x => x.id === id); if (p) { p.soldOut = !p.soldOut; await pushCloudState(); renderAdminAll(); } }
+    function openProductEditor(id = '') {
+      const p = state.products.find(x => x.id === id) || { id: '', name: '', category: 'Dessert', desc: '', photo: '', isBestSeller: false, soldOut: false, flavorRequired: true, sizes: [{ label: 'Regular', price: 20000, maxFlavors: 1 }], flavors: [] };
+      document.getElementById('pe-id').value = p.id; document.getElementById('pe-name').value = p.name; document.getElementById('pe-category').value = p.category; document.getElementById('pe-desc').value = p.desc;
+      document.getElementById('pe-bestseller').checked = !!p.isBestSeller; document.getElementById('pe-soldout').checked = !!p.soldOut; document.getElementById('pe-flavor-required').checked = p.flavorRequired !== false;
+      document.getElementById('pe-photo-url').value = p.photo || '';
+      const prev = document.getElementById('pe-photo-preview');
+      prev.src = p.photo || '';
+      prev.classList.toggle('hidden', !p.photo);
+      document.getElementById('pe-photo-status').textContent = '';
+      document.getElementById('pe-sizes-list').innerHTML = (p.sizes || []).map(s => `<div class="flex gap-1 pe-sz"><input value="${s.label}" class="flex-1 border rounded px-2 py-1" /><input type="number" value="${s.price}" class="w-20 border rounded px-2 py-1" /><input type="number" value="${s.maxFlavors ?? 1}" class="w-14 border rounded px-2 py-1" /></div>`).join('');
+      document.getElementById('pe-flavors-list').innerHTML = (p.flavors || []).map(f => `<div class="border p-2 rounded space-y-1 pe-fl"><input value="${f.label}" class="w-full border rounded px-2 py-1" /><input value="${Object.entries(f.fillings?.[0]?.extraBySize || {}).map(([k,v]) => k+'='+v).join(',')}" placeholder="Filling harga per ukuran: Mini Box=3000,Box=8500" class="w-full border rounded px-2 py-1 text-[10px]" /></div>`).join('');
+      document.getElementById('product-editor-modal').classList.remove('hidden');
+    }
+    function addPeSizeRow() { document.getElementById('pe-sizes-list').insertAdjacentHTML('beforeend', `<div class="flex gap-1 pe-sz"><input placeholder="Ukuran" class="flex-1 border rounded px-2 py-1" /><input type="number" placeholder="Harga" class="w-20 border rounded px-2 py-1" /><input type="number" value="1" class="w-14 border rounded px-2 py-1" /></div>`); }
+    function addPeFlavorRow() { document.getElementById('pe-flavors-list').insertAdjacentHTML('beforeend', `<div class="border p-2 rounded space-y-1 pe-fl"><input placeholder="Varian" class="w-full border rounded px-2 py-1" /><input placeholder="Mini Box=3000,Box=8500" class="w-full border rounded px-2 py-1 text-[10px]" /></div>`); }
+    function closeProductEditor() { document.getElementById('product-editor-modal').classList.add('hidden'); }
+    async function saveProductFromEditor() {
+      const id = document.getElementById('pe-id').value || 'p' + Date.now(), name = document.getElementById('pe-name').value.trim(); if (!name) return;
+      const sizes = [...document.querySelectorAll('.pe-sz')].map(r => { const i = r.querySelectorAll('input'); return { label: i[0].value.trim(), price: Number(i[1].value) || 0, maxFlavors: Number(i[2].value) || 0 }; }).filter(s => s.label);
+      const flavors = [...document.querySelectorAll('.pe-fl')].map(r => {
+        const i = r.querySelectorAll('input'), extraBySize = {};
+        (i[1]?.value || '').split(',').forEach(p => { const [k, v] = p.split('='); if (k?.trim()) extraBySize[k.trim()] = Number(v) || 0; });
+        return { label: i[0].value.trim(), extraBySize, fillings: Object.keys(extraBySize).length ? [{ label: 'Filling', extraBySize }] : [] };
+      }).filter(f => f.label);
+      const obj = { id, name, category: document.getElementById('pe-category').value.trim() || 'Menu', desc: document.getElementById('pe-desc').value.trim(), photo: document.getElementById('pe-photo-url').value.trim(), isBestSeller: document.getElementById('pe-bestseller').checked, soldOut: document.getElementById('pe-soldout').checked, flavorRequired: document.getElementById('pe-flavor-required').checked, maxFlavors: 1, sizes, flavors };
+      const idx = state.products.findIndex(x => x.id === id); if (idx >= 0) state.products[idx] = obj; else state.products.push(obj);
+      await pushCloudState(); closeProductEditor(); renderAdminAll();
+    }
+    async function saveSettings() {
+      state.settings = { ...state.settings, name: document.getElementById('set-name').value.trim() || 'CRAVEORY', wa: document.getElementById('set-wa').value.trim(), maxCodKm: Number(document.getElementById('set-max-cod').value) || 7, ongkirPerKm: Number(document.getElementById('set-ongkir-km').value) || 2000, dpPct: Number(document.getElementById('set-dp-pct').value) || 50, pin: document.getElementById('set-pin').value.trim() || '1234', qrisPayload: document.getElementById('set-qris').value.trim() || DEFAULT_QRIS };
+      await pushCloudState(); alert('Tersimpan & tersinkron!');
+    }
+
+    (async () => { await pullCloudState(); handleRoute(); setInterval(() => { if (isCloudEnabled() && window.location.hash !== '#admin') pullCloudState().then(renderCustomerAll); }, 8000); })();
   </script>
 </body>
 </html>
